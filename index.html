@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LenteraKu Web Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* ryux-ignore RX-DS-03: #111/#fff are fixed ink/paper on brand yellow and blue fields in both themes (Figma uses black on yellow); emotion and scene colours are illustration palette, not UI tokens */
+/* VOICE everyday, warm family product (parents + young children)
+   IDEA a lentera (lantern): warm yellow light that accompanies the child; the Figma yellow + blue kept as brand
+   PICTURE lantern logo on splash/loading; each feature drawn: covers, emotion faces, scenes, charts, key illustration
+   COLOUR white ground, ink #111, Figma yellow #FAC748 leads, Figma blue #078EE9 supports, emotion colours as accents
+   TYPE Plus Jakarta Sans 800 display + 400/600 text
+   LAYOUT landing: yellow hero band, title left / photo right, stacked on phone. App: sidebar on laptop, bottom nav on phone */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#10151a);--surf:light-dark(#F5F7F9,#171f26);--card:light-dark(#ffffff,#1b242c);
+--ink:light-dark(#111111,#F2F4F6);--mut:light-dark(#56606B,#A6B0BA);--line:light-dark(#E2E6EA,#2B353F);
+--y:#FAC748;--y-soft:light-dark(#FDEDBF,#3B3114);--y-ink:light-dark(#7A5800,#F6CF6A);
+--b:#078EE9;--b-field:#0670BF;--b-ink:light-dark(#0563A8,#6DBCF5);--b-soft:light-dark(#E3F3FD,#0F2B40);
+--ok:light-dark(#237A53,#5FCB97);--ok-soft:light-dark(#E3F4EC,#12301f);--warn:light-dark(#B83A16,#FF9573);--warn-soft:light-dark(#FDECE6,#3a1d14);
+--f:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--r:20px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+.btn svg{width:20px;height:20px;flex:none}
+input{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+a{color:var(--b-ink)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px;border-radius:8px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.015em;font-weight:800}
+h3,.h3{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:0}
+p{color:var(--mut)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--y);color:#111;font-weight:700;transition:transform .12s,filter .12s;white-space:nowrap} /* ryux-ignore RX-DS-03: fixed ink/paper on brand fields + illustration palette */
+.btn:hover{filter:brightness(.96)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{background:var(--line);color:var(--mut);cursor:not-allowed;filter:none;transform:none}
+.btn.out{background:transparent;border:2.5px solid var(--y);color:var(--ink)}
+.btn.blue{background:var(--b-field);color:#fff}
+.btn.ghost{background:var(--surf);color:var(--ink)}
+.btn.full{width:100%}
+.link{color:var(--b-ink);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:var(--b-field);color:#fff;font-size:14px;font-weight:600}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:700}
+.inp{height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font-size:16px;background:var(--card);width:100%}
+.inp:focus{border-color:var(--b);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 25%,transparent)}
+.inp.bad{border-color:var(--warn)}
+.err{color:var(--warn);font-size:14px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.note{background:var(--b-soft);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:99;max-width:min(92vw,420px);animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translate(-50%,8px)}}
+#view{min-height:100%}
+.fade{animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* splash */
+.splash{height:100%;min-height:100svh;background:var(--bg);color:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden;text-align:center;padding:24px}
+.splash .glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--y) 55%,transparent) 0,transparent 65%);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
+.splash .logo{width:min(420px,78vw);height:auto;margin:0 auto 10px;position:relative}
+.splash h1{font-size:clamp(40px,8vw,64px);color:#111}
+.splash p{color:var(--mut);font-weight:600;margin-top:6px;font-size:18px}
+.splash .skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));font-weight:700;color:var(--ink);min-height:44px;padding:0 18px;border-radius:999px;background:var(--surf)}
+.splash .bar{width:160px;height:5px;border-radius:9px;background:var(--line);margin:26px auto 0;overflow:hidden}
+.splash .bar i{display:block;height:100%;width:0;background:var(--b);border-radius:9px;animation:fill 2.4s linear forwards}
+@keyframes fill{to{width:100%}}
+
+/* landing */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand img{height:46px;width:auto}
+.topbar .brand img{height:40px}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+.nav nav a:hover{background:var(--surf)}
+.hero{background:var(--y);color:#111;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:56px 64px}
+.hero h1{color:#111;font-size:clamp(34px,4.2vw,52px)}
+.hero p{color:#2d2610;font-size:18px;margin:18px 0 28px;max-width:34em}
+.hero .btn{background:#111;color:#fff}
+.hero .link{color:#111;text-decoration:underline;text-underline-offset:4px;margin-left:8px}
+.hero .disc{font-size:14px;color:#3a2f10;margin-top:22px}
+.shot{position:relative}
+.shot img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:28px;border:3px solid #111}
+.float{position:absolute;background:#fff;color:#111;border-radius:18px;padding:12px 14px;border:2px solid #111;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;box-shadow:6px 6px 0 #111}
+.float svg{width:40px;flex:none}
+.f1{left:-18px;bottom:28px}
+.f2{right:-12px;top:22px;flex-direction:column;align-items:flex-start;gap:6px}
+.mini-bars{display:flex;align-items:flex-end;gap:5px;height:44px}
+.mini-bars i{width:12px;border-radius:4px 4px 0 0;background:var(--b)}
+.mini-bars i:nth-child(even){background:var(--y)}
+.sec{padding-block:clamp(48px,7vw,96px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:36px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fc{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.fc .vis{height:210px;position:relative;overflow:hidden;display:grid;place-items:center}
+.fc .txt{padding:20px 22px 24px}
+.fc .txt p{margin-top:6px}
+.fan{position:relative;width:240px;height:170px}
+.fan>*{position:absolute;bottom:0;width:104px;height:150px;border-radius:12px;box-shadow:0 8px 18px #0003;overflow:hidden}
+.faces{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.faces svg{width:52px}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.route::before{content:"";position:absolute;left:12%;right:12%;top:52px;height:6px;border-radius:9px;background:repeating-linear-gradient(90deg,var(--y) 0 18px,transparent 18px 28px)}
+.stop{text-align:center;position:relative}
+.stop .ic{width:104px;height:104px;border-radius:50%;margin:0 auto 16px;background:var(--card);border:3px solid var(--ink);display:grid;place-items:center}
+.stop .ic svg{width:56px}
+.stop p{font-size:15px;margin-top:4px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.role{border-radius:18px;padding:18px;background:var(--surf);display:flex;gap:14px;align-items:center;font-weight:700}
+.role span.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#111;flex:none}
+.cta{background:var(--b-field);color:#fff;overflow:hidden}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding-block:64px}
+.cta h2{color:#fff;font-size:clamp(28px,3.4vw,42px)}
+.cta p{color:#E6F3FD;margin:10px 0 24px;max-width:32em}
+.cta .big{width:150px;height:auto}
+.foot{border-top:1px solid var(--line);padding-block:32px}
+.foot .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+/* loading */
+.loading{min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bg)}
+.loading .lant{width:88px;height:auto;margin:0 auto 22px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.loading .track{width:220px;height:8px;border-radius:9px;background:var(--surf);margin:20px auto 10px;overflow:hidden;border:1px solid var(--line)}
+.loading .track i{display:block;height:100%;width:100%;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
+
+/* auth */
+.auth{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth .side{position:relative;overflow:hidden;background:var(--y)}
+.auth .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-bottom-right-radius:120px}
+.auth .side .cap{position:absolute;left:32px;bottom:32px;right:32px;background:#fff;color:#111;border:2px solid #111;border-radius:20px;padding:16px 18px;box-shadow:6px 6px 0 #111;font-weight:600;max-width:380px}
+.auth .main{display:flex;align-items:center;justify-content:center;padding:40px max(5vw,16px)}
+.auth form,.auth .box{width:100%;max-width:420px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;width:100%;box-shadow:0 3px 8px #0000000d}
+.gbtn svg{width:22px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.modal-bg{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:50;padding:16px;animation:fade .2s}
+.modal{background:var(--card);border-radius:24px;padding:22px;width:min(420px,100%);border:1px solid var(--line)}
+.acct{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;width:100%;text-align:left}
+.acct:hover{background:var(--surf)}
+.acct .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#111;flex:none}
+.forgot{min-height:100svh;background:var(--b-field);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.forgot .art{display:flex;flex-direction:column;justify-content:center;padding:40px max(5vw,16px);gap:10px}
+.forgot .art img{width:min(300px,70%);margin-bottom:18px}
+.forgot .art .k1{font-size:26px;font-weight:700}
+.forgot .art .k2{font-size:clamp(40px,5vw,60px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.forgot .art p{color:#EAF5FE;max-width:28em}
+.forgot .sheet{background:var(--bg);color:var(--ink);border-radius:40px 0 0 40px;display:flex;align-items:center;justify-content:center;padding:40px max(5vw,16px)}
+.otp{display:flex;gap:12px}
+.otp input{width:60px;height:64px;text-align:center;font-size:24px;font-weight:800;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.otp input:focus{border-color:var(--b);outline:none}
+.opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);text-align:left;width:100%;min-height:56px;font-weight:600}
+.opt.on{border-color:var(--y);background:var(--y-soft)}
+.opt .av{width:44px;height:44px;border-radius:50%;background:var(--b-soft);color:var(--b-ink);display:grid;place-items:center;font-weight:800;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+/* app shell */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100svh}
+.side-nav{position:sticky;top:0;height:100svh;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.side-nav .brand{padding:0 10px 22px}
+.nv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font-weight:600;color:var(--mut);width:100%;text-align:left}
+.nv svg{width:22px;flex:none}
+.nv:hover{background:var(--surf);color:var(--ink)}
+.nv.on{background:var(--y);color:#111}
+.side-nav .who-box{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:var(--surf);font-size:14px}
+.av-s{width:38px;height:38px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-weight:800;flex:none}
+.content{padding:28px max(4vw,16px) 48px;max-width:1160px;width:100%}
+.topbar{display:none}
+.bottom{display:none}
+.back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surf);flex:none}
+.back svg{width:20px}
+.ph{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.ph h2{font-size:clamp(22px,2.4vw,28px)}
+
+.home{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.hello{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.hello span{color:var(--y-ink)}
+.pcard{border-radius:24px;overflow:hidden;border:1.5px solid #111;background:var(--y);color:#111;text-align:left;width:100%;display:block}
+.pcard img{width:100%;height:170px;object-fit:cover;border-bottom:1.5px solid #111}
+.pcard .t{padding:18px 22px 22px}
+.pcard h3{font-size:24px;font-weight:800;color:#111}
+.pcard p{color:#3a2f10;margin-top:4px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cont{display:flex;gap:16px;align-items:center}
+.cover-s{width:72px;height:104px;border-radius:10px;overflow:hidden;flex:none}
+.prog{height:8px;border-radius:9px;background:var(--surf);overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--b);border-radius:9px}
+.week-faces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mut)}
+.week-faces svg{width:100%;max-width:38px;margin:0 auto 4px}
+.empty-dot{width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);margin:0 auto 4px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px;min-height:44px}
+.fchip.on{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .fchip.on{background:var(--y);color:#111;border-color:var(--y)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}
+.bk{text-align:left;display:flex;flex-direction:column;gap:10px}
+.bk .cv{aspect-ratio:3/4.3;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px #0002;transition:transform .15s}
+.bk:hover .cv{transform:translateY(-3px)}
+.bk .read{font-size:13px;font-weight:700;color:var(--ok)}
+.cover{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .ct{font-weight:800;font-size:15px;line-height:1.15;position:relative;text-shadow:0 1px 2px #0005}
+.cover .cm{position:relative;align-self:center;width:62%}
+.cover .ca{position:relative;font-size:12px;font-weight:600;opacity:.9}
+
+.detail{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.dhero{position:relative;background:#0b2f45;padding:28px;display:flex;gap:28px;align-items:flex-end;min-height:280px;overflow:hidden}
+.dhero .blur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(14px) brightness(.45)}
+.dhero .cover-l{width:150px;aspect-ratio:3/4.4;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 12px 30px #0006;flex:none}
+.dhero .meta{position:relative;color:#fff;font-weight:700;font-size:18px;display:grid;gap:4px}
+.stars{display:inline-flex;gap:2px;vertical-align:middle}
+.stars svg{width:20px}
+.dbody{padding:26px 28px 28px;border-radius:28px 28px 0 0;margin-top:-24px;position:relative;background:var(--card)}
+.dbody .au{color:var(--mut);font-weight:600}
+.dbody h1{font-size:clamp(28px,3.4vw,40px);margin:2px 0 12px}
+.dline{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1.5px solid var(--ink);margin-bottom:16px}
+.bm{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--b-ink)}
+.bm svg{width:26px}
+.bm.on{background:var(--b-soft)}
+.dbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.theme-tag{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--y-soft);font-weight:600;font-size:14px}
+
+.reader{max-width:760px;margin:0 auto}
+.scene{border-radius:24px;overflow:hidden;aspect-ratio:16/9;border:1.5px solid var(--line);position:relative}
+.scene svg{width:100%;height:100%;display:block}
+.ptxt{font-size:clamp(18px,2vw,21px);line-height:1.6;color:var(--ink);margin:22px 0;font-weight:500}
+.rnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+@media(max-width:600px){.rnav .btn{padding:0 16px}}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:9px;background:var(--line)}
+.dots i.on{width:24px;background:var(--y)}
+.emo-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.emo-pick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:2px solid transparent;font-weight:600;font-size:14px}
+.emo-pick button svg{width:100%;max-width:60px}
+.emo-pick button:hover{background:var(--surf)}
+.emo-pick button.on{border-color:var(--ink);background:var(--surf)}
+.emo-pick button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.emo-pick button.no{border-color:var(--warn);background:var(--warn-soft)}
+
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q p{color:var(--ink);font-weight:600;margin-bottom:12px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;font-size:14px;padding:4px}
+.seg button.on{background:var(--y);border-color:var(--y);color:#111}
+.stick{position:sticky;bottom:0;background:var(--bg);padding:14px 0;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.meter{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;font-size:15px}
+.meter .tr{height:14px;border-radius:9px;background:var(--surf);border:1px solid var(--line);position:relative;overflow:hidden}
+.meter .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:9px}
+.meter b{font-size:14px;white-space:nowrap}
+
+.game{max-width:760px;margin:0 auto}
+.gq{border-radius:24px;overflow:hidden;border:1.5px solid var(--line)}
+.gq .scene{border:0;border-radius:0}
+.gq .gt{padding:18px 22px;font-size:20px;font-weight:700}
+.score-pill{background:var(--y-soft);color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.fb{border-radius:16px;padding:14px 16px;font-weight:600;margin-top:16px}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.no{background:var(--warn-soft);color:var(--warn)}
+
+.tgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:var(--surf);border-radius:18px;padding:16px 18px}
+.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mut)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:220px;padding-top:20px}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bstack{width:100%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:10px;overflow:hidden}
+.bstack i{display:block}
+.bcol b{font-size:13px;font-weight:700}
+.bcol span{font-size:13px;color:var(--mut)}
+.bcol .none{width:100%;max-width:44px;height:28px;border-radius:10px;border:2px dashed var(--line)}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;height:200px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 13px var(--f);fill:var(--mut)}
+.streak{max-width:340px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.streak i{aspect-ratio:1;border-radius:7px;background:var(--surf);border:1px solid var(--line)}
+.streak i.l1{background:color-mix(in srgb,var(--y) 45%,var(--surf));border-color:transparent}
+.streak i.l2{background:var(--y);border-color:transparent}
+.streak i.l3{background:#E2A400;border-color:transparent}
+.hist{display:grid;gap:2px}
+.hist div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hist svg{width:32px}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ins .card h3{margin:10px 0 4px}
+.ins .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+.ins .ico svg{width:26px}
+
+.article{max-width:720px;margin:0 auto}
+.article img{width:100%;height:260px;object-fit:cover;border-radius:24px;margin-bottom:22px}
+.article h1{margin-bottom:10px}
+.article .h3{margin:26px 0 8px}
+.article p,.article li{color:var(--ink);font-size:17px;line-height:1.7}
+.article ul{padding-left:22px;display:grid;gap:6px}
+.tipbox{display:flex;gap:14px;align-items:flex-start;background:var(--y-soft);border-radius:18px;padding:16px;margin-top:22px}
+.tipbox svg{width:30px;flex:none}
+
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.list{display:grid}
+.li{display:flex;align-items:center;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line);font-weight:600;width:100%;text-align:left;min-height:56px}
+.li svg{width:22px;flex:none;color:var(--mut)}
+.li .chev{margin-left:auto}
+
+@media(max-width:1000px){
+.feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home,.tgrid,.prof{grid-template-columns:minmax(0,1fr)}
+.ins{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:899px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side-nav{display:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
+.content{padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+.bottom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+.bottom button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut);padding:6px 0;min-height:52px;border-radius:12px}
+.bottom button svg{width:22px}
+.bottom button.on{color:var(--ink)}
+.bottom button.on svg{background:var(--y);color:#111;border-radius:10px;width:44px;height:28px;padding:3px 11px}
+.auth,.forgot{grid-template-columns:minmax(0,1fr)}
+.auth .side{height:260px}
+.auth .side .cap{display:none}
+.auth .main{padding-top:28px;align-items:flex-start}
+.forgot .art{padding-top:32px;align-items:flex-start}
+.forgot .sheet{border-radius:36px 36px 0 0;align-items:flex-start}
+.nav nav{display:none}
+.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:36px 48px}
+.sec-head,.who,.cta .wrap{grid-template-columns:minmax(0,1fr)}
+.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+.route::before{display:none}
+.res{grid-template-columns:minmax(0,1fr)}
+.cta .big{width:96px}
+}
+@media(max-width:600px){
+.feat{grid-template-columns:minmax(0,1fr)}
+.pgrid{grid-template-columns:minmax(0,1fr)}
+.f1{left:8px;bottom:-14px}
+.f2{right:8px;top:-14px}
+.dhero{padding:20px;gap:18px;min-height:230px}
+.dhero .cover-l{width:110px}
+.dhero .meta{font-size:15px}
+.dbody{padding:22px 18px}
+.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.roles{grid-template-columns:minmax(0,1fr)}
+.meter{grid-template-columns:90px minmax(0,1fr) auto}
+.otp input{width:54px;height:58px}
+.emo-pick{gap:4px}
+.emo-pick button{font-size:12px;padding:8px 2px}
+.bars{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<script>
+{
+const EC={senang:'#FAC748',tenang:'#078EE9',takut:'#8B6FD6',sedih:'#5FA8D3',marah:'#E4572E'};
+const EN={senang:'Senang',tenang:'Tenang',takut:'Takut',sedih:'Sedih',marah:'Marah'};
+const EK=['senang','tenang','takut','sedih','marah'];
+const EV={senang:5,tenang:4,takut:2,sedih:2,marah:1};
+
+function face(k){
+  const ink='#1a1a1a',st=`stroke="${ink}" stroke-width="3" stroke-linecap="round" fill="none"`;
+  let e='',m='';
+  if(k==='senang'){e=`<circle cx="17" cy="20" r="2.8" fill="${ink}"/><circle cx="31" cy="20" r="2.8" fill="${ink}"/>`;m=`<path d="M14 28Q24 39 34 28" ${st}/>`}
+  if(k==='tenang'){e=`<path d="M13 21Q17 18 21 21M27 21Q31 18 35 21" ${st}/>`;m=`<path d="M17 30Q24 34.5 31 30" ${st}/>`}
+  if(k==='takut'){e=`<circle cx="17" cy="21" r="4.2" fill="#fff"/><circle cx="31" cy="21" r="4.2" fill="#fff"/><circle cx="17" cy="21.5" r="2" fill="${ink}"/><circle cx="31" cy="21.5" r="2" fill="${ink}"/><path d="M12 13.5L21 12M27 12L36 13.5" ${st}/>`;m=`<ellipse cx="24" cy="33" rx="3.6" ry="4.6" fill="${ink}"/>`}
+  if(k==='sedih'){e=`<circle cx="17" cy="21" r="2.8" fill="${ink}"/><circle cx="31" cy="21" r="2.8" fill="${ink}"/><path d="M12 15L20 13M28 13L36 15" ${st}/>`;m=`<path d="M16 34Q24 27 32 34" ${st}/><path d="M33.5 25c1.6 2.6 2.4 4 2.4 5a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.4 2.4-5z" fill="#E8F6FF"/>`}
+  if(k==='marah'){e=`<path d="M12 15L21 19M36 15L27 19" ${st}/><circle cx="17" cy="23" r="2.8" fill="${ink}"/><circle cx="31" cy="23" r="2.8" fill="${ink}"/>`;m=`<path d="M16 34Q24 29 32 34" ${st}/>`}
+  return `<svg viewBox="0 0 48 48" role="img" aria-label="${EN[k]}"><circle cx="24" cy="24" r="22" fill="${EC[k]}"/><circle cx="24" cy="24" r="22" fill="none" stroke="#0002" stroke-width="1"/>${e}${m}</svg>`;
+}
+function lantern(frame='#111',glow='#FAC748',id='lg'){
+  return `<svg viewBox="0 0 64 92" aria-hidden="true"><defs><radialGradient id="${id}" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#FFF6D6"/><stop offset="1" stop-color="${glow}"/></radialGradient></defs>
+  <circle cx="32" cy="8" r="5.5" fill="none" stroke="${frame}" stroke-width="3"/>
+  <path d="M17 23H47L41 13H23Z" fill="${frame}"/>
+  <rect x="15" y="23" width="34" height="45" rx="9" fill="url(#${id})" stroke="${frame}" stroke-width="3"/>
+  <path d="M25 24V67M39 24V67" stroke="${frame}" stroke-width="1.6" opacity=".35"/>
+  <path d="M32 34C39 42 38.5 51 32 55C25.5 51 25 42 32 34Z" fill="#fff"/><path d="M32 44C35 47.5 34.6 51.5 32 53C29.4 51.5 29 47.5 32 44Z" fill="#F49B1A"/>
+  <rect x="12" y="67" width="40" height="8" rx="3" fill="${frame}"/><rect x="21" y="75" width="22" height="6" rx="2" fill="${frame}"/></svg>`;
+}
+const IC={
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',
+game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 14h.01"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+chev:'<path d="M9 5l7 7-7 7"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+kids:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0M13 20a4.5 4.5 0 0 1 9 0"/>',
+out:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+bmark:'<path d="M6 3h9a1 1 0 0 1 1 1v16l-5.5-4L5 20V4a1 1 0 0 1 1-1z"/><path d="M18 9v6M15 12h6"/>',
+bmarkon:'<path d="M6 3h9a1 1 0 0 1 1 1v16l-5.5-4L5 20V4a1 1 0 0 1 1-1z" fill="currentColor"/><path d="M9 9.5l1.5 1.5 3-3" stroke="#fff"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'
+};
+const ic=(n,c='currentColor',w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const star=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z" fill="${f?'#fff':'none'}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+
+/* ---------- sample data (contoh) ---------- */
+const BOOKS=[
+{t:'Mermaid To Rescue',a:'Elizbeth Francis',pg:51,r:4,tag:'Adventure',c:'#0B6FA8',img:'assets/cover.jpeg',scene:'sea',theme:'Berani dan meminta tolong',
+ d:'Penggemar Rainbow Magic dan Mermaid Tales akan suka petualangan bawah laut ini. Nixie ingin bergabung dengan Royal Mermaid Rescue Crew, tetapi ia dipasangkan dengan Rip, kuda laut super cepat yang sangat taat aturan. Bisakah mereka berteman?',
+ pages:[['Di dasar laut, Nixie mendengar suara minta tolong dari jauh.','tenang'],['Ombak membesar dan langit gelap. Nixie takut, tetapi temannya butuh bantuan.','takut'],['Nixie menarik napas panjang dan meminta Rip menemaninya. Bersama, mereka berani.','senang']]},
+{t:'Kenapa Aku Marah?',a:'Dewi Lestari',pg:32,r:5,tag:'Emosi',c:'#E4572E',motif:'marah',scene:'room',theme:'Mengelola rasa marah',
+ d:'Raka kesal karena mainannya direbut. Ia belajar berhenti sejenak, menarik napas, dan menyebut perasaannya kepada Ibu.',
+ pages:[['Mobil-mobilan Raka direbut adiknya. Wajahnya panas, tangannya mengepal.','marah'],['Ibu mengajak Raka menarik napas: hirup empat hitungan, embuskan empat hitungan.','tenang'],['"Aku marah karena mainanku diambil," kata Raka. Adiknya pun mengembalikan mobil itu.','senang']]},
+{t:'Teman Baru Bimo',a:'Rudi Hartono',pg:40,r:4,tag:'Sosial',c:'#2E9E6B',motif:'senang',scene:'school',theme:'Berani berteman',
+ d:'Bimo pindah sekolah dan merasa sendirian. Satu sapaan kecil di jam istirahat mengubah harinya.',
+ pages:[['Hari pertama di sekolah baru, Bimo duduk sendiri di pojok kelas.','sedih'],['Saat istirahat, Bimo melihat anak lain bermain bola. Ia ingin ikut, tetapi ragu.','takut'],['"Boleh aku ikut?" tanya Bimo. "Boleh!" jawab Tara. Bimo tersenyum lebar.','senang']]},
+{t:'Malam Tanpa Takut',a:'Sari Ananda',pg:28,r:4,tag:'Emosi',c:'#4B3FA8',motif:'takut',scene:'night',theme:'Menghadapi rasa takut',
+ d:'Nara takut gelap. Ayah dan Ibu membuat ritual tidur yang menenangkan dengan lampu kecil dan satu cerita.',
+ pages:[['Lampu kamar padam. Nara menarik selimut sampai ke hidung.','takut'],['Ayah menyalakan lentera kecil dan duduk di samping tempat tidur.','tenang'],['Bayangan di dinding ternyata hanya boneka beruang. Nara tertidur pulas.','senang']]}
+];
+const GAMEQ=[
+{s:'Mainan Raka direbut temannya.',a:'marah',scene:'room',why:'Ketika barang kita diambil tanpa izin, wajar merasa marah. Ajak anak menyebut perasaannya.'},
+{s:'Nara sendirian di kamar yang gelap.',a:'takut',scene:'night',why:'Gelap dan sendirian sering membuat anak takut. Lampu kecil bisa membantu.'},
+{s:'Bimo mendapat teman baru hari ini.',a:'senang',scene:'school',why:'Mendapat teman baru membuat hati senang.'},
+{s:'Kucing kesayangan Sari hilang.',a:'sedih',scene:'room',why:'Kehilangan sesuatu yang disayang membuat sedih. Boleh menangis.'},
+{s:'Dika duduk santai mendengarkan musik.',a:'tenang',scene:'sea',why:'Musik pelan dan duduk santai membuat tubuh dan pikiran tenang.'}
+];
+const QS=[
+{q:'Anak mudah tersinggung atau marah tanpa sebab yang jelas.',asp:'Emosi',rev:0},
+{q:'Anak tampak cemas saat berpisah dari orang tua.',asp:'Kecemasan',rev:0},
+{q:'Anak mau berbagi mainan dengan teman.',asp:'Sosial',rev:1},
+{q:'Anak sulit tenang kembali setelah menangis.',asp:'Emosi',rev:0},
+{q:'Anak mau bercerita tentang perasaannya.',asp:'Komunikasi',rev:1}
+];
+const OPT=['Tidak pernah','Kadang','Sering'];
+const WEEK=[['Sen',[15,0],'tenang'],['Sel',[20,0],'senang'],['Rab',[0,10],'marah'],['Kam',[15,0],'tenang'],['Jum',[20,0],'sedih'],['Sab',[10,25],'senang'],['Min',[0,0],null]];
+const STREAK=[0,1,2,1,0,2,3, 1,2,0,2,1,2,2, 2,1,1,2,0,3,1, 1,2,1,2,2,3,0];
+const ARTICLES={
+p101:{t:'Parenting 101',sub:'Dasar mendampingi anak mengenali perasaan.',min:5,body:[
+['Mulai dari menamai perasaan','Anak usia 3 sampai 6 tahun sering merasakan sesuatu tetapi belum punya kata untuknya. Bantu dengan kalimat sederhana: "Kamu kelihatan kesal, ya?"'],
+['Validasi dulu, nasihat belakangan','Akui perasaannya sebelum memberi solusi. Anak yang merasa dipahami lebih mudah tenang.'],
+['Jadikan rutinitas kecil','Sepuluh sampai lima belas menit membaca bersama setiap hari sudah cukup untuk membuka obrolan tentang perasaan.']],
+tips:['Tanyakan "Tokohnya merasa apa?" saat membaca.','Ceritakan juga perasaan Ayah dan Ibu.','Hindari "Jangan nangis", ganti dengan "Ibu di sini."']},
+good:{t:'How to be a good Parent',sub:'Hadir, konsisten, dan memberi contoh.',min:6,body:[
+['Hadir sepenuhnya','Letakkan ponsel saat menemani anak. Kualitas perhatian lebih penting daripada lamanya waktu.'],
+['Konsisten dengan aturan','Aturan yang sama dari Ayah dan Ibu membuat anak merasa aman.'],
+['Beri contoh mengelola emosi','Anak belajar dari cara orang tua menghadapi marah dan kecewa.']],
+tips:['Sepakati aturan rumah bersama pasangan.','Minta maaf pada anak bila Anda keliru.','Rayakan usaha anak, bukan hanya hasilnya.']}
+};
+
+const S={child:'Alya',age:'5 tahun',kids:[['Alya','5 tahun'],['Bimo','3 tahun']],role:'Ibu',user:'Rina',book:0,page:0,emo:null,read:{},bm:{},filter:'Semua',q:'',ans:{},g:{i:0,s:0,pick:null,done:false},fstep:'choose',fmode:'email',next:'login',adding:false};
+const APP=['home','library','book','reader','survey','result','game','tracker','insight','guide','profile','password'];
+const ALL=['splash','landing','loading','login','forgot','otp','reset','onboard',...APP];
+const $=s=>document.querySelector(s);
+const view=$('#view');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let timers=[];
+function clearT(){timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[]}
+function toast(m){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function go(r){if(location.hash==='#'+r)render();else location.hash=r}
+function load(next,msg){S.next=next;S.loadMsg=msg;go('loading')}
+window.addEventListener('hashchange',render);
+
+/* ---------- covers & scenes ---------- */
+function cover(b){
+  if(b.img)return `<div class="cover"><img src="${b.img}" alt="Sampul ${esc(b.t)}"></div>`;
+  let m=b.motif==='takut'?`<svg viewBox="0 0 100 100"><circle cx="64" cy="34" r="22" fill="#FDF3C4"/><circle cx="74" cy="28" r="20" fill="${b.c}"/>${[[18,20],[30,60],[80,72],[46,14]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#FDF3C4"/>`).join('')}<g transform="translate(26 50) scale(.9)">${face('takut').replace(/<svg[^>]*>|<\/svg>/g,'')}</g></svg>`
+   :b.motif==='senang'?`<svg viewBox="0 0 100 70"><g transform="translate(2 12)">${face('senang').replace(/<svg[^>]*>|<\/svg>/g,'')}</g><g transform="translate(50 12)">${face('tenang').replace(/<svg[^>]*>|<\/svg>/g,'')}</g></svg>`
+   :face(b.motif);
+  return `<div class="cover" style="background:linear-gradient(160deg,${b.c},color-mix(in srgb,${b.c} 70%,#000))"><div class="ct">${esc(b.t)}</div><div class="cm">${m}</div><div class="ca">${esc(b.a)}</div></div>`;
+}
+function scene(type,emo){
+  const f=emo?`<g transform="translate(150 62) scale(2.1)">${face(emo).replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`:'';
+  if(type==='sea')return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EC4F5"/><stop offset="1" stop-color="#0757A0"/></linearGradient></defs><rect width="400" height="225" fill="url(#sea)"/>${[[40,40,8],[70,90,5],[330,50,10],[360,120,6],[300,30,4],[90,150,4]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="none" stroke="#fff9" stroke-width="2"/>`).join('')}<path d="M0 195Q60 180 120 195T240 195T400 190V225H0Z" fill="#F4D79A"/><path d="M40 200C30 160 50 150 42 120M58 200C66 170 50 150 62 130M340 200C330 165 352 150 344 118M356 200C366 175 350 160 362 140" stroke="#2E9E6B" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M290 160q14-12 28 0q-14 12-28 0zm28 0l10-8v16z" fill="#FAC748"/>${f}</svg>`;
+  if(type==='night')return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#2A2470"/><rect x="40" y="30" width="96" height="80" rx="8" fill="#3D3592" stroke="#6E64C9" stroke-width="4"/><circle cx="100" cy="62" r="16" fill="#FDF3C4"/><circle cx="108" cy="56" r="14" fill="#3D3592"/>${[[290,40],[330,70],[360,30],[250,80],[60,140]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#FDF3C4"/>`).join('')}<rect x="0" y="180" width="400" height="45" fill="#1C1850"/><rect x="230" y="150" width="150" height="40" rx="12" fill="#6E64C9"/><rect x="230" y="138" width="44" height="26" rx="10" fill="#fff"/><g transform="translate(300 96) scale(.62)">${lantern('#1C1850','#FAC748','ln'+Math.random().toString(36).slice(2,6))}</g>${f}</svg>`;
+  if(type==='school')return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#BFE6FB"/><circle cx="340" cy="44" r="24" fill="#FAC748"/><path d="M0 180H400V225H0Z" fill="#7BC67E"/><rect x="30" y="80" width="110" height="100" fill="#fff" stroke="#111" stroke-width="3"/><path d="M22 84L85 46L148 84Z" fill="#E4572E" stroke="#111" stroke-width="3"/><rect x="72" y="134" width="26" height="46" fill="#078EE9"/><rect x="44" y="100" width="20" height="18" fill="#BFE6FB" stroke="#111" stroke-width="2"/><rect x="106" y="100" width="20" height="18" fill="#BFE6FB" stroke="#111" stroke-width="2"/><circle cx="320" cy="186" r="12" fill="#fff" stroke="#111" stroke-width="3"/>${f}</svg>`;
+  return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#FDEDBF"/><rect x="0" y="176" width="400" height="49" fill="#E8C98E"/><rect x="290" y="34" width="80" height="70" rx="6" fill="#BFE6FB" stroke="#7A5800" stroke-width="4"/><path d="M330 34V104M290 69H370" stroke="#7A5800" stroke-width="3"/><rect x="40" y="150" width="56" height="30" rx="8" fill="#E4572E"/><circle cx="54" cy="182" r="8" fill="#111"/><circle cx="84" cy="182" r="8" fill="#111"/><rect x="300" y="140" width="50" height="40" rx="4" fill="#078EE9"/>${f}</svg>`;
+}
+
+/* ---------- views ---------- */
+const V={};
+V.splash=()=>`<div class="splash"><div class="glow" aria-hidden="true"></div><div style="position:relative"><h1><img class="logo" src="assets/logo.png" alt="LenteraKu"></h1><p>Teman tumbuh kembang perasaan anak</p><div class="bar" aria-hidden="true"><i></i></div></div><button class="skip" data-go="landing">Lewati</button></div>`;
+V.landing=()=>{
+  const b=BOOKS;
+  return `<header class="nav gut"><div class="wrap"><a class="brand" href="#landing"><img src="assets/logo.png" alt="LenteraKu"></a><nav aria-label="Navigasi halaman"><a href="#fitur" data-scroll="fitur">Fitur</a><a href="#cara" data-scroll="cara">Cara kerja</a><a href="#siapa" data-scroll="siapa">Untuk siapa</a></nav><button class="link" data-act="masuk" style="margin-left:auto">Masuk</button></div></header>
+<section class="hero gut"><div class="wrap"><div><h1>Temani anak mengenali perasaannya, lewat cerita dan permainan.</h1><p>LenteraKu membantu Ayah, Ibu, dan pengasuh membaca bersama anak, mengecek perasaannya setelah cerita, lalu memantau rutinitas setiap minggu.</p><div class="row"><button class="btn" data-act="mulai">Mulai sekarang</button><button class="link" data-scroll="fitur">Lihat fitur</button></div><p class="disc">Ini prototype. Semua data di dalamnya contoh, dan alat skrining bukan alat diagnosis.</p></div>
+<div class="shot"><img src="assets/hero.jpg" alt="Ayah, ibu, dan anak tertawa sambil membaca bersama"><div class="float f1">${face('tenang')}<div>Alya merasa <b style="color:#0563A8">tenang</b><br><span style="font-weight:500;color:#56606B">setelah cerita malam ini</span></div></div><div class="float f2"><span>Rutinitas minggu ini</span><div class="mini-bars">${WEEK.map(w=>`<i style="height:${Math.max(4,(w[1][0]+w[1][1])*1.2)}px"></i>`).join('')}</div></div></div></div></section>
+<section class="sec gut" id="fitur"><div class="wrap"><div class="sec-head"><h2>Semua yang dibutuhkan untuk menemani, dalam satu aplikasi</h2><p>Setiap fitur saling terhubung: cerita membuka obrolan, permainan melatih, survey dan tracker membantu Anda melihat pola.</p></div>
+<div class="feat">
+<article class="fc"><div class="vis" style="background:var(--b-soft)"><div class="fan">${b.slice(0,3).map((x,i)=>`<div style="left:${i*62}px;transform:rotate(${(i-1)*8}deg) translateY(${i===1?-10:0}px);z-index:${i===1?2:1}">${cover(x)}</div>`).join('')}</div></div><div class="txt"><h3>Perpustakaan cerita</h3><p>Buku bergambar bertema emosi dan sosial, disaring per topik.</p></div></article>
+<article class="fc"><div class="vis" style="background:var(--y-soft)"><div class="faces">${EK.map(face).join('')}</div></div><div class="txt"><h3>Cek perasaan</h3><p>Setelah membaca, anak memilih wajah yang paling mirip perasaannya.</p></div></article>
+<article class="fc"><div class="vis" style="background:var(--surf);padding:16px"><div class="card" style="width:100%;max-width:280px;padding:14px"><p style="color:var(--ink);font-weight:700;font-size:15px;margin-bottom:10px">Mainan Raka direbut temannya. Raka merasa?</p><div class="faces" style="gap:6px">${['senang','marah','tenang'].map(k=>`<span style="width:44px;display:block;border-radius:50%;${k==='marah'?'outline:3px solid var(--ok);outline-offset:2px':''}">${face(k)}</span>`).join('')}</div></div></div><div class="txt"><h3>Game Tebak Perasaan</h3><p>Anak menebak perasaan tokoh dari situasi sehari-hari, lima ronde.</p></div></article>
+<article class="fc"><div class="vis" style="background:var(--b-soft);padding:20px"><div style="width:100%;max-width:280px">${[['Emosi',38,'#FAC748'],['Sosial',80,'#078EE9'],['Komunikasi',62,'#2E9E6B']].map(m=>`<div class="meter" style="grid-template-columns:90px minmax(0,1fr)"><span style="font-size:14px;font-weight:600">${m[0]}</span><div class="tr"><i style="width:${m[1]}%;background:${m[2]}"></i></div></div>`).join('')}</div></div><div class="txt"><h3>Post Survey</h3><p>Lima pertanyaan singkat setelah membaca untuk mencatat perilaku anak. Bukan diagnosis.</p></div></article>
+<article class="fc"><div class="vis" style="background:var(--y-soft);padding:20px 28px"><div style="width:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px">${WEEK.map(w=>{const t=w[1][0]+w[1][1];return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end"><div style="width:100%;border-radius:6px;overflow:hidden;display:flex;flex-direction:column-reverse"><i style="display:block;height:${w[1][0]*2.6}px;background:#078EE9"></i><i style="display:block;height:${w[1][1]*2.6}px;background:#111"></i></div><span style="font-size:12px;color:var(--mut)">${w[0]}</span></div>`}).join('')}</div></div><div class="txt"><h3>Tracker rutinitas</h3><p>Menit membaca per hari, siapa yang menemani, dan tren perasaan anak.</p></div></article>
+<article class="fc"><div class="vis" style="padding:0"><img src="assets/fam.jpeg" alt="" style="width:100%;height:100%;object-fit:cover;"><div style="position:absolute;left:16px;right:16px;bottom:16px;background:var(--y);color:#111;border-radius:14px;padding:10px 14px;font-weight:800;border:1.5px solid #111">Parenting 101</div></div><div class="txt"><h3>Panduan orang tua</h3><p>Artikel pendek tentang cara menemani anak, bisa dibaca dalam lima menit.</p></div></article>
+</div></div></section>
+<section class="sec gut" id="cara" style="background:var(--surf)"><div class="wrap"><h2 style="margin-bottom:40px;max-width:18em">Satu sesi kecil setiap hari, sekitar 15 menit</h2><div class="route">
+${[['book','Baca bersama','Pilih cerita sesuai topik yang ingin dibahas.'],['face','Cek perasaan','Anak memilih wajah setelah cerita selesai.'],['survey','Isi Post Survey','Orang tua menjawab lima pertanyaan singkat.'],['chart','Lihat tracker','Pantau pola mingguan dan insight-nya.']].map(s=>`<div class="stop"><div class="ic">${s[0]==='face'?face('senang'):ic(s[0]==='survey'?'check':s[0],'var(--ink)',2)}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}
+</div></div></section>
+<section class="sec gut" id="siapa"><div class="wrap who"><div><h2>Untuk siapa pun yang menemani anak di rumah</h2><p style="margin-top:12px;font-size:17px">Ayah, Ibu, wali, atau pengasuh utama bisa masuk dengan perannya masing-masing. Sesi tiap pendamping dicatat terpisah, jadi terlihat siapa yang menemani dan kapan.</p></div><div class="roles">${[['Ibu','#FAC748'],['Ayah','#078EE9'],['Wali','#2E9E6B'],['Pengasuh','#8B6FD6']].map(r=>`<div class="role"><span class="av" style="background:${r[1]};${r[0]!=='Ibu'?'color:#fff':''}">${r[0][0]}</span>${r[0]}</div>`).join('')}</div></div></section>
+<section class="cta gut"><div class="wrap"><div><h2>Nyalakan lentera kecil untuk anak malam ini</h2><p>Buat profil anak, pilih cerita pertama, dan mulai sesi membaca bersama.</p><button class="btn" data-act="mulai">Mulai sekarang</button></div><img class="big" src="assets/logo-mark-white.png" alt=""></div></section>
+<footer class="foot gut"><div class="wrap"><a class="brand" href="#landing"><img src="assets/logo.png" alt="LenteraKu"></a><p style="font-weight:600">Teman tumbuh kembang perasaan anak</p></div></footer>`;
+};
+V.loading=()=>`<div class="loading" role="status" aria-live="polite"><div><img class="lant" id="lant" src="assets/logo-mark.png" alt=""><h2 id="lmsg">${esc(S.loadMsg||'Menyalakan lentera')}</h2><div class="track"><i id="lbar"></i></div><p class="small" id="lpct">0%</p></div></div>`;
+V.login=()=>`<div class="auth fade"><div class="side"><img src="assets/hero.jpg" alt="Keluarga membaca bersama"><div class="cap">Sepuluh menit cerita hari ini bisa membuka obrolan tentang perasaan anak.</div></div>
+<div class="main"><form id="loginF" class="col" novalidate><button type="button" class="back" data-go="landing" aria-label="Kembali ke beranda">${ic('back')}</button><h1 style="font-size:clamp(32px,4vw,44px)">Masuk</h1><p>Lanjutkan menemani tumbuh kembang anak.</p>
+<div class="field"><label for="em">Email</label><input class="inp" id="em" type="email" autocomplete="email" value="rina.contoh@gmail.com"><span class="err" id="emE" hidden>Masukkan email yang valid, contoh: nama@gmail.com</span></div>
+<div class="field"><label for="pw">Kata sandi</label><input class="inp" id="pw" type="password" autocomplete="current-password" value="lentera123"><span class="err" id="pwE" hidden>Kata sandi minimal 6 karakter.</span></div>
+<button type="submit" class="btn full" id="lgBtn">Masuk</button>
+<div class="or">atau</div>
+<button type="button" class="gbtn" data-act="google">${GLOGO}Masuk dengan Google</button>
+<button type="button" class="link" style="align-self:center" data-go="forgot">Lupa kata sandi?</button></form></div></div>`;
+V.forgot=()=>{
+  let inner;
+  if(S.fstep==='choose')inner=`<div class="box col"><h2>Pilih cara pemulihan</h2><p>Kami akan mengirim kode 4 digit untuk mengganti kata sandi.</p><button class="btn full" data-act="fmode" data-v="email">${ic('mail','#111')}Pakai email</button><button class="btn full" data-act="fmode" data-v="phone">${ic('phone','#111')}Pakai nomor HP</button><button class="link" style="align-self:center" data-go="login">Kembali ke halaman masuk</button></div>`;
+  else inner=`<form class="box col" id="fF" novalidate><button type="button" class="back" data-act="fback" aria-label="Kembali">${ic('back')}</button><h2>${S.fmode==='email'?'Masukkan email':'Masukkan nomor HP'}</h2><div class="field"><label for="fv">${S.fmode==='email'?'Email terdaftar':'Nomor HP terdaftar'}</label><input class="inp" id="fv" ${S.fmode==='email'?'type="email" value="rina.contoh@gmail.com"':'type="tel" inputmode="tel" value="0812 5550 1234"'}><span class="err" id="fvE" hidden>${S.fmode==='email'?'Format email belum benar.':'Nomor HP minimal 10 digit.'}</span></div><button class="btn full" type="submit" id="fBtn">Kirim kode</button></form>`;
+  return `<div class="forgot fade"><div class="art"><img src="assets/gee_me_029.svg" alt="Ilustrasi orang membawa kunci besar"><span class="k1">Lupa</span><span class="k2">kata sandi?</span><p>Tenang, kami akan mengirim kode konfirmasi agar Anda bisa membuat kata sandi baru.</p></div><div class="sheet">${inner}</div></div>`;
+};
+V.otp=()=>`<div class="auth fade"><div class="side" style="background:var(--b-field);display:grid;place-items:center"><img src="assets/gee_me_029.svg" alt="" style="position:static;width:min(260px,60%);height:auto;border-radius:0"></div><div class="main"><form class="box col" id="otpF" novalidate><button type="button" class="back" data-go="forgot" aria-label="Kembali">${ic('back')}</button><h1 style="font-size:36px">Masukkan kode</h1><p>Kode 4 digit dikirim ke <b style="color:var(--ink)">${S.fmode==='email'?'rina.contoh@gmail.com':'0812 5550 1234'}</b>. Untuk prototype ini, kodenya <b style="color:var(--ink)">1234</b>.</p><div class="otp" role="group" aria-label="Kode verifikasi">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" data-otp="${i}">`).join('')}</div><span class="err" id="otpE" hidden>Kode salah. Coba lagi atau kirim ulang.</span><button class="btn full" type="submit" id="oBtn">Verifikasi</button><button type="button" class="link" data-act="resend" style="align-self:flex-start">Kirim ulang kode</button></form></div></div>`;
+V.reset=()=>`<div class="auth fade"><div class="side"><img src="assets/hero.jpg" alt=""></div><div class="main"><form class="box col" id="rsF" novalidate><h1 style="font-size:36px">Buat kata sandi baru</h1><p>Minimal 8 karakter, campur huruf dan angka.</p><div class="field"><label for="np">Kata sandi baru</label><input class="inp" id="np" type="password" autocomplete="new-password"></div><div class="field"><label for="np2">Ulangi kata sandi</label><input class="inp" id="np2" type="password" autocomplete="new-password"><span class="err" id="rsE" hidden></span></div><button class="btn full" type="submit">Simpan kata sandi</button></form></div></div>`;
+V.onboard=()=>`<div class="auth fade"><div class="side" style="background:var(--b-field);display:grid;place-items:center"><img src="assets/logo-white.png" alt="" style="position:static;width:min(340px,70%);height:auto;border-radius:0"></div><div class="main"><div class="box col"><h1 style="font-size:clamp(30px,3.6vw,40px)">Siapa yang kita temani?</h1><p>Pilih profil anak dan peran Anda. Keduanya bisa diganti kapan saja di Profil.</p>
+<h2 class="h3">Profil anak</h2><div class="col" style="gap:8px">${S.kids.map(c=>`<button class="opt ${S.child===c[0]?'on':''}" data-act="kid" data-v="${esc(c[0])}" aria-pressed="${S.child===c[0]}"><span class="av">${esc(c[0][0])}</span><span style="flex:1">${esc(c[0])}<br><span class="mut small">${esc(c[1])}</span></span>${S.child===c[0]?ic('check','var(--ink)',2.5).replace('<svg','<svg width="22"'):''}</button>`).join('')}
+${S.adding?`<form id="kidF" class="card col" style="padding:14px" novalidate><div class="field"><label for="kn">Nama anak</label><input class="inp" id="kn" autocomplete="off"></div><div class="field"><label for="ka">Usia (tahun)</label><input class="inp" id="ka" type="number" min="1" max="12" inputmode="numeric"></div><span class="err" id="kE" hidden>Isi nama dan usia 1 sampai 12 tahun.</span><div class="row"><button class="btn" type="submit">Simpan</button><button class="btn ghost" type="button" data-act="addcancel">Batal</button></div></form>`:`<button class="opt" data-act="add"><span class="av">${ic('plus').replace('<svg','<svg width="20"')}</span>Tambah anak</button>`}</div>
+<h2 class="h3">Peran Anda</h2><div class="grid2">${['Ibu','Ayah','Wali','Pengasuh'].map(r=>`<button class="opt ${S.role===r?'on':''}" style="justify-content:center" data-act="role" data-v="${r}" aria-pressed="${S.role===r}">${r}</button>`).join('')}</div>
+<button class="btn full" data-act="obdone">Lanjut</button></div></div></div>`;
+
+function shell(cur,body){
+  const items=[['home','Beranda','home'],['book','Perpustakaan','library'],['game','Main','game'],['chart','Tracker','tracker'],['user','Profil','profile']];
+  const map={book:'library',reader:'library',survey:'library',result:'library',insight:'tracker',guide:'home',password:'profile'};
+  const on=map[cur]||cur;
+  return `<div class="app"><aside class="side-nav"><a class="brand" href="#home"><img src="assets/logo.png" alt="LenteraKu"></a>${items.map(i=>`<button class="nv ${on===i[2]?'on':''}" data-go="${i[2]}" ${on===i[2]?'aria-current="page"':''}>${ic(i[0])}${i[1]}</button>`).join('')}<div class="who-box"><span class="av-s">${esc(S.child[0])}</span><div>Bersama <b>${esc(S.child)}</b><br><span class="mut">${esc(S.role)}</span></div></div></aside>
+<div><div class="topbar"><a class="brand" href="#home"><img src="assets/logo.png" alt="LenteraKu"></a><button class="av-s" data-go="profile" aria-label="Profil">${esc(S.child[0])}</button></div><main class="content fade">${body}</main></div>
+<nav class="bottom" aria-label="Navigasi aplikasi">${items.map(i=>`<button class="${on===i[2]?'on':''}" data-go="${i[2]}" ${on===i[2]?'aria-current="page"':''}>${ic(i[0])}${i[1]==='Perpustakaan'?'Baca':i[1]}</button>`).join('')}</nav></div>`;
+}
+const ph=(t,to)=>`<div class="ph"><button class="back" data-go="${to}" aria-label="Kembali">${ic('back')}</button><h2>${t}</h2></div>`;
+const totals=()=>WEEK.reduce((a,w)=>[a[0]+w[1][0],a[1]+w[1][1]],[0,0]);
+
+V.home=()=>{
+  const b=BOOKS[S.book],done=!!S.read[S.book],[ti,ta]=totals(),days=WEEK.filter(w=>w[1][0]+w[1][1]>0).length;
+  return shell('home',`<div class="home"><div class="col" style="gap:22px">
+<div><div class="hello">Hello, <span>Parents</span></div><p style="margin-top:6px">Hari ini ${esc(S.role)} menemani ${esc(S.child)}.</p></div>
+<div class="card cont"><div class="cover-s">${cover(b)}</div><div style="flex:1" class="col"><div><span class="mut small">${done?'Sudah dibaca':'Lanjutkan membaca'}</span><h3>${esc(b.t)}</h3></div><div class="prog" aria-label="Progres membaca"><i style="width:${done?100:Math.round((S.page)/b.pages.length*100)}%"></i></div><div class="row"><button class="btn" data-act="openbook" data-v="${S.book}">${done?'Isi Post Survey':'Baca sekarang'}</button></div></div></div>
+<div class="pgrid"><button class="pcard" data-act="article" data-v="p101"><img src="assets/fam.jpeg" alt=""><div class="t"><h3>Parenting 101</h3><p>${ARTICLES.p101.sub}</p></div></button><button class="pcard" data-act="article" data-v="good"><img src="assets/hero.jpg" alt=""><div class="t"><h3>How to be a good Parent</h3><p>${ARTICLES.good.sub}</p></div></button></div>
+</div>
+<div class="col" style="gap:20px"><div class="card col"><div class="row" style="justify-content:space-between"><h3>Perasaan ${esc(S.child)} minggu ini</h3><button class="link small" data-go="tracker">Tracker</button></div><div class="week-faces">${WEEK.map(w=>`<div>${w[2]?face(w[2]):'<div class="empty-dot"></div>'}${w[0]}</div>`).join('')}</div><p class="small">${days} dari 7 hari ada sesi, total ${ti+ta} menit.</p></div>
+<div class="card" style="background:var(--b-field);color:#fff;border:0"><h3 style="color:#fff">Tebak Perasaan</h3><p style="color:#E6F3FD;margin:4px 0 14px">Lima situasi, tebak perasaan tokohnya bersama ${esc(S.child)}.</p><button class="btn" data-act="newgame">Main sekarang</button></div>
+<button class="card row" style="text-align:left" data-go="insight"><span class="ins" style="display:block"><span class="ico" style="background:var(--y-soft);display:grid">${ic('bulb','var(--y-ink)')}</span></span><span style="flex:1"><b>Insight minggu ini</b><br><span class="mut small">Pola dari sesi dan cek perasaan</span></span>${ic('chev','var(--mut)').replace('<svg','<svg width="20"')}</button></div></div>`);
+};
+V.library=()=>{
+  const tags=['Semua','Emosi','Sosial','Adventure'];
+  const list=BOOKS.map((b,i)=>[b,i]).filter(([b])=>(S.filter==='Semua'||b.tag===S.filter)&&b.t.toLowerCase().includes(S.q.toLowerCase()));
+  return shell('library',`<h2 style="margin-bottom:6px">Perpustakaan</h2><p style="margin-bottom:18px">Pilih cerita untuk dibaca bersama ${esc(S.child)}.</p>
+<div class="row" style="margin-bottom:22px;gap:14px"><div style="position:relative;flex:1 1 260px;max-width:380px"><label for="q" class="mut small" style="position:absolute;left:-9999px">Cari buku</label><span style="position:absolute;left:14px;top:15px;width:20px;color:var(--mut)">${ic('search')}</span><input id="q" class="inp" placeholder="Cari judul buku" value="${esc(S.q)}" style="padding-left:44px"></div><div class="chips" role="group" aria-label="Filter topik">${tags.map(t=>`<button class="fchip ${S.filter===t?'on':''}" data-act="filter" data-v="${t}" aria-pressed="${S.filter===t}">${t}</button>`).join('')}</div></div>
+<div id="bookList">${list.length?`<div class="books">${list.map(([b,i])=>`<button class="bk" data-act="openbook" data-v="${i}"><div class="cv">${cover(b)}</div><div><b>${esc(b.t)}</b><div class="mut small">${esc(b.a)} · ${b.pg} hlm</div>${S.read[i]?'<div class="read">Sudah dibaca</div>':''}</div></button>`).join('')}</div>`:`<div class="card" style="text-align:center;padding:40px 20px"><div style="width:72px;margin:0 auto 12px">${face('sedih')}</div><h3>Buku tidak ditemukan</h3><p style="margin:6px 0 16px">Coba kata lain atau lihat semua topik.</p><button class="btn ghost" data-act="clearq">Tampilkan semua</button></div>`}</div>`);
+};
+V.book=()=>{
+  const b=BOOKS[S.book],done=!!S.read[S.book],bm=!!S.bm[S.book];
+  return shell('book',`${ph('Detail buku','library')}<div class="detail"><div class="dhero"><div class="blur" style="${b.img?`background-image:url(${b.img})`:`background:${b.c}`}"></div><div class="cover-l">${cover(b)}</div><div class="meta"><span>Halaman : ${b.pg}</span><span>Rating : <span class="stars" aria-label="${b.r} dari 5">${[1,2,3,4,5].map(n=>star(n<=b.r)).join('')}</span></span></div></div>
+<div class="dbody"><div class="au">${esc(b.a)}</div><h1>${esc(b.t)}</h1><div class="dline"><span class="chip">${esc(b.tag)}</span><button class="bm ${bm?'on':''}" data-act="bm" aria-pressed="${bm}" aria-label="${bm?'Hapus dari simpanan':'Simpan buku'}">${ic(bm?'bmarkon':'bmark')}</button></div>
+<p style="color:var(--ink);font-size:17px;line-height:1.7;max-width:62ch">${esc(b.d)}</p><div class="theme-tag">${ic('heart','var(--y-ink)').replace('<svg','<svg width="18"')}Tema perasaan: ${esc(b.theme)}</div>
+<div class="dbtns"><button class="btn ${done?'out':''}" data-act="read">${done?'Baca lagi':'Baca'}</button><button class="btn" data-act="survey" ${done?'':'disabled aria-describedby="svh"'}>Post Survey</button></div>
+${done?'':'<p class="small" id="svh" style="margin-top:10px">Post Survey terbuka setelah cerita selesai dibaca.</p>'}</div></div>`);
+};
+V.reader=()=>{
+  const b=BOOKS[S.book],n=b.pages.length,last=S.page>=n;
+  if(last)return shell('reader',`${ph(esc(b.t),'book')}<div class="reader"><div class="card col" style="padding:26px"><h2>Apa yang ${esc(S.child)} rasakan setelah cerita ini?</h2><p>Minta ${esc(S.child)} menunjuk wajah yang paling mirip perasaannya.</p><div class="emo-pick">${EK.map(k=>`<button class="${S.emo===k?'on':''}" data-act="emo" data-v="${k}" aria-pressed="${S.emo===k}">${face(k)}${EN[k]}</button>`).join('')}</div><div class="row" style="justify-content:space-between"><button class="btn ghost" data-act="pg" data-v="-1">Halaman sebelumnya</button><button class="btn" data-act="finish" ${S.emo?'':'disabled'}>Selesai</button></div></div></div>`);
+  const p=b.pages[S.page];
+  return shell('reader',`${ph(esc(b.t),'book')}<div class="reader"><div class="scene">${scene(b.scene,p[1])}</div><p class="ptxt">${esc(p[0])}</p><div class="rnav"><button class="btn ghost" data-act="pg" data-v="-1" ${S.page===0?'disabled':''}>Sebelumnya</button><div class="dots" aria-label="Halaman ${S.page+1} dari ${n}">${b.pages.map((_,i)=>`<i class="${i===S.page?'on':''}"></i>`).join('')}</div><button class="btn" data-act="pg" data-v="1">${S.page===n-1?'Cek perasaan':'Berikutnya'}</button></div><p class="small" style="text-align:center;margin-top:14px">Contoh isi cerita, ${n} halaman pertama.</p></div>`);
+};
+V.survey=()=>{
+  const b=BOOKS[S.book],c=Object.keys(S.ans).length;
+  return shell('survey',`${ph('Post Survey','book')}<div style="max-width:760px"><p>Setelah membaca <b style="color:var(--ink)">${esc(b.t)}</b>, seberapa sering hal berikut terlihat pada ${esc(S.child)} dalam dua minggu terakhir?</p><div class="prog" style="margin:16px 0 4px"><i style="width:${c/QS.length*100}%"></i></div>
+${QS.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q.q)}</p><div class="seg" role="radiogroup" aria-label="Pertanyaan ${i+1}">${OPT.map((o,j)=>`<button role="radio" aria-checked="${S.ans[i]===j}" class="${S.ans[i]===j?'on':''}" data-act="ans" data-q="${i}" data-v="${j}">${o}</button>`).join('')}</div></div>`).join('')}
+<div class="stick"><span class="mut small">${c} dari ${QS.length} terjawab</span><button class="btn" data-act="submit" id="sBtn" ${c<QS.length?'disabled':''}>Kirim jawaban</button></div></div>`);
+};
+V.result=()=>{
+  const asp={};QS.forEach((q,i)=>{const v=S.ans[i]??0,need=q.rev?2-v:v;(asp[q.asp]=asp[q.asp]||[]).push(need)});
+  const rows=Object.entries(asp).map(([k,a])=>[k,a.reduce((x,y)=>x+y,0)/(a.length*2)]);
+  const lab=v=>v<.34?'Jarang muncul':v<.67?'Kadang muncul':'Sering muncul';
+  const col=v=>v<.34?'#2E9E6B':v<.67?'#FAC748':'#E4572E';
+  return shell('result',`${ph('Ringkasan Post Survey','library')}<div class="res"><div class="card col"><div class="row"><div style="width:64px">${face(S.emo||'tenang')}</div><div><span class="mut small">Perasaan setelah cerita</span><h3>${esc(S.child)} merasa ${EN[S.emo||'tenang'].toLowerCase()}</h3></div></div>
+<h3 style="margin-top:6px">Hal yang perlu diperhatikan per aspek</h3>${rows.map(([k,v])=>`<div class="meter"><span style="font-weight:600">${k}</span><div class="tr"><i style="width:${Math.max(6,v*100)}%;background:${col(v)}"></i></div><b>${lab(v)}</b></div>`).join('')}
+<p class="small">Bar lebih panjang berarti perilaku yang perlu diperhatikan lebih sering terlihat. Cara penilaian ini contoh untuk prototype.</p></div>
+<div class="col"><div class="note" style="background:var(--warn-soft)"><b>Ini bukan diagnosis.</b> Hasil skrining hanya catatan pengamatan orang tua. Bila ada yang mengkhawatirkan, bicarakan dengan psikolog anak atau tenaga kesehatan.</div>
+<div class="card col"><h3>Langkah berikutnya</h3><button class="li" data-act="newgame">${ic('game')}Main Tebak Perasaan bersama ${esc(S.child)}<span class="chev">${ic('chev')}</span></button><button class="li" data-act="article" data-v="p101">${ic('book')}Baca Parenting 101<span class="chev">${ic('chev')}</span></button><button class="li" data-go="tracker">${ic('chart')}Lihat tracker minggu ini<span class="chev">${ic('chev')}</span></button></div></div></div>`);
+};
+V.game=()=>{
+  const g=S.g;
+  if(g.done)return shell('game',`<div class="game"><div class="card" style="text-align:center;padding:36px 22px"><div style="width:96px;margin:0 auto 12px">${face(g.s>=4?'senang':g.s>=2?'tenang':'sedih')}</div><h1>Skor ${g.s} / ${GAMEQ.length}</h1><p style="margin:8px auto 22px;max-width:30em">${g.s>=4?`Hebat! ${esc(S.child)} sudah pandai mengenali perasaan.`:`Tidak apa-apa. Coba lagi dan bahas tiap situasi bersama ${esc(S.child)}.`}</p><div class="row" style="justify-content:center"><button class="btn" data-act="newgame">Main lagi</button><button class="btn ghost" data-go="home">Ke beranda</button></div></div></div>`);
+  const q=GAMEQ[g.i],picked=g.pick!==null;
+  return shell('game',`<div class="game"><div class="row" style="justify-content:space-between;margin-bottom:16px"><h2>Tebak Perasaan</h2><span class="score-pill">Ronde ${g.i+1}/${GAMEQ.length} · Skor ${g.s}</span></div>
+<div class="gq"><div class="scene">${scene(q.scene,null)}</div><div class="gt">${esc(q.s)} Bagaimana perasaannya?</div></div>
+<div class="emo-pick" style="margin-top:16px">${EK.map(k=>`<button data-act="guess" data-v="${k}" ${picked?'disabled':''} class="${picked&&k===q.a?'ok':picked&&k===g.pick?'no':''}">${face(k)}${EN[k]}</button>`).join('')}</div>
+${picked?`<div class="fb ${g.pick===q.a?'ok':'no'}" role="status">${g.pick===q.a?'Benar! ':`Belum tepat, jawabannya ${EN[q.a].toLowerCase()}. `}${esc(q.why)}</div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-act="gnext">${g.i===GAMEQ.length-1?'Lihat skor':'Ronde berikutnya'}</button></div>`:''}</div>`);
+};
+V.tracker=()=>{
+  const [ti,ta]=totals(),tot=ti+ta,max=Math.max(...WEEK.map(w=>w[1][0]+w[1][1])),days=WEEK.filter(w=>w[1][0]+w[1][1]>0).length;
+  return shell('tracker',`<div class="row" style="justify-content:space-between;margin-bottom:18px"><div><h2>Tracker rutinitas</h2><p>Minggu ini bersama ${esc(S.child)}. Data contoh.</p></div><button class="btn ghost" data-go="insight">${ic('bulb').replace('<svg','<svg width="20"')}Insight</button></div>
+<div class="kpis"><div class="kpi"><b>${tot} mnt</b><span>total membaca</span></div><div class="kpi"><b>${days}/7</b><span>hari ada sesi</span></div><div class="kpi"><b>${Math.round(tot/days)} mnt</b><span>rata-rata per sesi</span></div></div>
+<div class="tgrid"><div class="col" style="gap:20px"><div class="card"><div class="row" style="justify-content:space-between"><h3>Menit membaca per hari</h3><div class="legend"><span><i style="background:#078EE9"></i>Ibu ${ti} mnt</span><span><i style="background:#FAC748"></i>Ayah ${ta} mnt</span></div></div>
+<div class="bars">${WEEK.map(w=>{const t=w[1][0]+w[1][1];return `<div class="bcol">${t?`<b>${t}</b><div class="bstack" style="height:${t/max*150}px"><i style="height:${w[1][0]/t*100}%;background:#078EE9"></i><i style="height:${w[1][1]/t*100}%;background:#FAC748"></i></div>`:'<b class="mut">0</b><div class="none" title="Belum ada sesi"></div>'}<span>${w[0]}</span></div>`}).join('')}</div><p class="small" style="margin-top:8px">Minggu belum ada sesi. Coba satu cerita pendek sebelum tidur.</p></div>
+<div class="card"><h3>Tren perasaan setelah membaca</h3><div class="fig" id="trend"></div></div></div>
+<div class="col" style="gap:20px"><div class="card col"><h3>Kebiasaan 4 minggu terakhir</h3><div class="streak" aria-label="Kalender sesi 4 minggu">${STREAK.map(v=>`<i class="l${v}"></i>`).join('')}</div><div class="legend"><span><i style="background:var(--surf);border:1px solid var(--line)"></i>Tidak ada</span><span><i style="background:#FAC748"></i>10 sampai 20 mnt</span><span><i style="background:#E2A400"></i>Lebih dari 20</span></div></div>
+<div class="card"><h3 style="margin-bottom:6px">Riwayat sesi</h3><div class="hist">${WEEK.filter(w=>w[2]).reverse().slice(0,5).map(w=>`<div>${face(w[2])}<span><b>${w[0]}</b> · ${w[1][0]?'Ibu':'Ayah'}${w[1][0]&&w[1][1]?' & Ayah':''}<br><span class="mut small">${EN[w[2]]} setelah cerita</span></span><b>${w[1][0]+w[1][1]} mnt</b></div>`).join('')}</div></div></div></div>`);
+};
+V.insight=()=>{
+  const best=WEEK.reduce((a,w)=>w[1][0]+w[1][1]>a[1][0]+a[1][1]?w:a),[ti,ta]=totals();
+  const cnt={};WEEK.forEach(w=>w[2]&&(cnt[w[2]]=(cnt[w[2]]||0)+1));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  const neg=WEEK.filter(w=>w[2]==='marah'||w[2]==='sedih').map(w=>w[0]);
+  return shell('insight',`${ph('Insight minggu ini','tracker')}<p style="margin-bottom:20px;max-width:60ch">Dihitung dari data contoh tracker minggu ini. Insight membantu melihat pola, bukan menilai anak.</p><div class="ins">
+<div class="card"><span class="ico" style="background:var(--b-soft)">${ic('clock','var(--b-ink)')}</span><h3>${best[0]} paling panjang</h3><p>${best[1][0]+best[1][1]} menit membaca. Pertahankan waktu yang sama di hari lain.</p></div>
+<div class="card"><span class="ico" style="background:var(--y-soft)">${ic('kids','var(--y-ink)')}</span><h3>Ibu ${Math.round(ti/(ti+ta)*100)}%, Ayah ${Math.round(ta/(ti+ta)*100)}%</h3><p>Ajak Ayah mengambil satu sesi lagi di hari kerja agar ${esc(S.child)} terbiasa dengan keduanya.</p></div>
+<div class="card"><span class="ico" style="background:${EC[top[0]]}33"><span style="width:30px;display:block">${face(top[0])}</span></span><h3>Paling sering: ${EN[top[0]].toLowerCase()}</h3><p>${top[1]} kali minggu ini. Perasaan ${neg.map(x=>x).join(' dan ')} sempat kurang nyaman; buku <b style="color:var(--ink)">Kenapa Aku Marah?</b> bisa membuka obrolan.</p></div></div>
+<div class="row" style="margin-top:22px"><button class="btn" data-act="openbook" data-v="1">Buka Kenapa Aku Marah?</button></div>`);
+};
+V.guide=()=>{
+  const a=ARTICLES[S.art||'p101'];
+  return shell('guide',`${ph('Panduan','home')}<article class="article"><img src="assets/${S.art==='good'?'hero.jpg':'fam.jpeg'}" alt="Orang tua dan anak"><h1>${a.t}</h1><p class="mut">${a.sub} Sekitar ${a.min} menit baca.</p>${a.body.map(s=>`<h2 class="h3">${s[0]}</h2><p>${s[1]}</p>`).join('')}<div class="tipbox">${lantern('#111','#FAC748','tp')}<div><b>Coba minggu ini</b><ul style="margin-top:6px">${a.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div></div><div class="row" style="margin-top:24px"><button class="btn" data-go="library">Pilih cerita untuk dibaca</button></div></article>`);
+};
+V.profile=()=>shell('profile',`<h2 style="margin-bottom:20px">Profil</h2><div class="prof"><div class="card col" style="align-items:center;text-align:center;padding:28px"><span class="av-s" style="width:84px;height:84px;font-size:34px">${esc(S.child[0])}</span><div><h3 style="font-size:22px">${esc(S.child)}</h3><p>${esc(S.age)}, didampingi ${esc(S.role)}</p></div><div class="chips" style="justify-content:center">${S.kids.map(k=>`<button class="fchip ${S.child===k[0]?'on':''}" data-act="pkid" data-v="${esc(k[0])}">${esc(k[0])}</button>`).join('')}</div></div>
+<div class="card"><div class="list"><button class="li" data-act="toonboard">${ic('kids')}Kelola anak dan peran<span class="chev">${ic('chev')}</span></button><button class="li" data-go="password">${ic('lock')}Ubah kata sandi<span class="chev">${ic('chev')}</span></button><button class="li" data-act="article" data-v="good">${ic('book')}Panduan orang tua<span class="chev">${ic('chev')}</span></button><button class="li" data-act="logout" style="color:var(--warn)">${ic('out','var(--warn)')}Keluar</button></div>
+<div id="lo" hidden class="note" style="margin-top:14px;background:var(--warn-soft)"><b>Keluar dari LenteraKu?</b><p style="color:var(--ink);margin:4px 0 12px">Progres contoh di prototype ini akan direset.</p><div class="row"><button class="btn" style="background:var(--warn);color:#fff" data-act="logoutok">Ya, keluar</button><button class="btn ghost" data-act="logoutno">Batal</button></div></div></div></div>`);
+V.password=()=>shell('password',`${ph('Ubah kata sandi','profile')}<form class="card col" id="pwF" style="max-width:480px" novalidate><div class="field"><label for="op">Kata sandi saat ini</label><input class="inp" id="op" type="password" autocomplete="current-password" value="lentera123"></div><div class="field"><label for="n1">Kata sandi baru</label><input class="inp" id="n1" type="password" autocomplete="new-password"></div><div class="field"><label for="n2">Ulangi kata sandi baru</label><input class="inp" id="n2" type="password" autocomplete="new-password"><span class="err" id="pE" hidden></span></div><button class="btn" type="submit" id="pBtn">Simpan</button></form>`);
+
+/* ---------- after-render hooks ---------- */
+const AFTER={
+splash(){timers.push(setTimeout(()=>go('landing'),2600))},
+loading(){
+  const msgs={login:['Menyalakan lentera','Menyiapkan halaman masuk'],home:['Menyiapkan beranda','Memuat cerita dan tracker'],result:['Menyimpan jawaban','Menyusun ringkasan']}[S.next]||['Memuat','Hampir siap'];
+  let p=0;const bar=$('#lbar'),pct=$('#lpct'),m=$('#lmsg');m.textContent=S.loadMsg||msgs[0];
+  const svg=$('#lant svg');const glass=svg&&svg.querySelector('rect');if(glass)glass.style.transition='opacity .2s';
+  const iv=setInterval(()=>{p=Math.min(100,p+4+Math.random()*7);bar.style.transform='scaleX('+p/100+')';pct.textContent=Math.round(p)+'%';if(glass)glass.style.opacity=.35+p/154;if(p>55)m.textContent=msgs[1];if(p>=100){clearInterval(iv);timers.push(setTimeout(()=>go(S.next),250))}},90);
+  timers.push(iv);
+},
+login(){$('#loginF').onsubmit=e=>{e.preventDefault();const em=$('#em'),pw=$('#pw');const ok1=/^\S+@\S+\.\S+$/.test(em.value),ok2=pw.value.length>=6;em.classList.toggle('bad',!ok1);pw.classList.toggle('bad',!ok2);$('#emE').hidden=ok1;$('#pwE').hidden=ok2;if(!ok1){em.focus();return}if(!ok2){pw.focus();return}const b=$('#lgBtn');b.disabled=true;b.innerHTML='<span class="spin"></span>Memeriksa';timers.push(setTimeout(()=>go('onboard'),700))}},
+forgot(){const f=$('#fF');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#fv').value.trim();const ok=S.fmode==='email'?/^\S+@\S+\.\S+$/.test(v):v.replace(/\D/g,'').length>=10;$('#fv').classList.toggle('bad',!ok);$('#fvE').hidden=ok;if(!ok)return;const b=$('#fBtn');b.disabled=true;b.innerHTML='<span class="spin"></span>Mengirim';timers.push(setTimeout(()=>{toast('Kode terkirim. Untuk prototype, pakai 1234.');go('otp')},800))}},
+otp(){const ins=[...document.querySelectorAll('[data-otp]')];ins[0].focus();ins.forEach((x,i)=>{x.oninput=()=>{x.value=x.value.replace(/\D/g,'').slice(-1);if(x.value&&ins[i+1])ins[i+1].focus()};x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&ins[i-1])ins[i-1].focus()}});
+  $('#otpF').onsubmit=e=>{e.preventDefault();const c=ins.map(x=>x.value).join('');if(c!=='1234'){$('#otpE').hidden=false;ins.forEach(x=>x.classList.add('bad'));return}go('reset')}},
+reset(){$('#rsF').onsubmit=e=>{e.preventDefault();const a=$('#np').value,b=$('#np2').value,E=$('#rsE');let m='';if(a.length<8||!/\d/.test(a)||!/[a-z]/i.test(a))m='Minimal 8 karakter dengan huruf dan angka.';else if(a!==b)m='Kedua kata sandi belum sama.';E.textContent=m;E.hidden=!m;if(m)return;S.fstep='choose';toast('Kata sandi baru tersimpan. Silakan masuk.');go('login')}},
+onboard(){const f=$('#kidF');if(f){$('#kn').focus();f.onsubmit=e=>{e.preventDefault();const n=$('#kn').value.trim(),a=+$('#ka').value;if(!n||!(a>=1&&a<=12)){$('#kE').hidden=false;return}S.kids.push([n,a+' tahun']);S.child=n;S.age=a+' tahun';S.adding=false;render()}}},
+library(){const q=$('#q');q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}},
+password(){$('#pwF').onsubmit=e=>{e.preventDefault();const a=$('#n1').value,b=$('#n2').value,E=$('#pE');let m='';if($('#op').value.length<6)m='Kata sandi saat ini belum benar.';else if(a.length<8||!/\d/.test(a))m='Kata sandi baru minimal 8 karakter dan memuat angka.';else if(a!==b)m='Kedua kata sandi baru belum sama.';E.textContent=m;E.hidden=!m;if(m)return;const bt=$('#pBtn');bt.disabled=true;bt.innerHTML='<span class="spin"></span>Menyimpan';timers.push(setTimeout(()=>{toast('Kata sandi berhasil diubah.');go('profile')},700))}},
+tracker(){const s=$('#trend');const pts=WEEK.filter(w=>w[2]);
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight,L=8,R=8,T=40,B=28,iw=W-L-R,ih=H-T-B;const x=i=>L+iw*(i+.5)/WEEK.length,y=v=>T+ih*(1-(v-1)/4);
+    const xy=WEEK.map((w,i)=>w[2]?[x(i),y(EV[w[2]]),w]:null).filter(Boolean);
+    const d=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+    s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-label="Tren perasaan: ${pts.map(w=>w[0]+' '+EN[w[2]]).join(', ')}"><line x1="${L}" x2="${W-R}" y1="${y(3)}" y2="${y(3)}" stroke="var(--line)" stroke-dasharray="4 4"/><path d="${d}" fill="none" stroke="var(--b)" stroke-width="3" stroke-linejoin="round"/>${xy.map(p=>`<g transform="translate(${p[0]-13} ${p[1]-13})"><svg width="26" height="26" viewBox="0 0 48 48">${face(p[2][2]).replace(/<svg[^>]*>|<\/svg>/g,'')}</svg></g>`).join('')}${WEEK.map((w,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${w[0]}</text>`).join('')}<text x="${W-R}" y="14" text-anchor="end">Atas: lebih nyaman</text></svg>`};
+  const ro=new ResizeObserver(draw);ro.observe(s)}
+};
+
+/* ---------- actions ---------- */
+const ACT={
+masuk:()=>load('login','Menyalakan lentera'),
+mulai:()=>load('login','Menyalakan lentera'),
+google(){const m=document.createElement('div');m.className='modal-bg';m.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="row" style="margin-bottom:14px"><span style="width:30px;display:block">${GLOGO}</span><h3 id="gt">Masuk dengan Google</h3></div><p class="small" style="margin-bottom:8px">Pilih akun untuk melanjutkan ke LenteraKu. Akun di bawah contoh.</p>${[['Rina Anggraini','rina.contoh@gmail.com','#FAC748'],['Dimas Pratama','dimas.contoh@gmail.com','#9ED3F7']].map(a=>`<button class="acct" data-act="gpick" data-v="${a[0].split(' ')[0]}"><span class="av" style="background:${a[2]}">${a[0][0]}</span><span><b>${a[0]}</b><br><span class="mut small">${a[1]}</span></span></button>`).join('')}<button class="acct" data-act="gclose" style="justify-content:center;font-weight:600">Gunakan akun lain</button></div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m);m.querySelector('.acct').focus()},
+gpick(v){document.querySelector('.modal-bg')?.remove();S.user=v;S.role=v==='Dimas'?'Ayah':'Ibu';go('onboard')},
+gclose(){document.querySelector('.modal-bg')?.remove();const e=$('#em');if(e){e.value='';e.focus()}},
+fmode(v){S.fmode=v;S.fstep='input';render()},
+fback(){S.fstep='choose';render()},
+resend(){toast('Kode baru terkirim. Pakai 1234.')},
+kid(v){S.child=v;S.age=S.kids.find(k=>k[0]===v)[1];render()},
+pkid(v){ACT.kid(v)},
+role(v){S.role=v;render()},
+add(){S.adding=true;render()},
+addcancel(){S.adding=false;render()},
+obdone:()=>load('home','Menyiapkan beranda'),
+toonboard:()=>go('onboard'),
+openbook(v){S.book=+v;if(S.read[S.book]&&location.hash==='#home'){S.ans={};go('survey');return}go('book')},
+filter(v){S.filter=v;render()},
+clearq(){S.q='';S.filter='Semua';render()},
+bm(){S.bm[S.book]=!S.bm[S.book];toast(S.bm[S.book]?'Buku disimpan.':'Buku dihapus dari simpanan.');render()},
+read(){S.page=0;S.emo=null;go('reader')},
+pg(v){S.page=Math.max(0,S.page+ +v);render();window.scrollTo(0,0)},
+emo(v){S.emo=v;render()},
+finish(){S.read[S.book]=true;toast('Cerita selesai. Post Survey sudah terbuka.');go('book')},
+survey(){S.ans={};go('survey')},
+ans(v,el){S.ans[+el.dataset.q]=+v;const y=window.scrollY;render();window.scrollTo(0,y)},
+submit(){const b=$('#sBtn');b.disabled=true;b.innerHTML='<span class="spin"></span>Mengirim';timers.push(setTimeout(()=>load('result','Menyimpan jawaban'),500))},
+newgame(){S.g={i:0,s:0,pick:null,done:false};go('game')},
+guess(v){S.g.pick=v;if(v===GAMEQ[S.g.i].a)S.g.s++;render()},
+gnext(){if(S.g.i===GAMEQ.length-1)S.g.done=true;else{S.g.i++;S.g.pick=null}render()},
+article(v){S.art=v;go('guide')},
+logout(){$('#lo').hidden=false;$('#lo .btn').focus()},
+logoutno(){$('#lo').hidden=true},
+logoutok(){S.read={};S.bm={};S.page=0;toast('Anda sudah keluar.');go('landing')}
+};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go],[data-act],[data-scroll]');if(!t)return;
+  if(t.dataset.scroll){e.preventDefault();document.getElementById(t.dataset.scroll)?.scrollIntoView({behavior:'smooth'});return}
+  if(t.dataset.go){e.preventDefault();go(t.dataset.go);return}
+  const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset.v,t)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.modal-bg')?.remove()});
+
+function render(){
+  clearT();
+  let r=location.hash.slice(1);
+  if(!ALL.includes(r))r='splash';
+  if(r==='survey'&&!S.read[S.book])r='book';
+  if(r==='result'&&Object.keys(S.ans).length<QS.length)r='survey';
+  if(r==='reader'&&S.page>BOOKS[S.book].pages.length)S.page=0;
+  const keep=render.last===r;
+  view.innerHTML=V[r]();
+  if(!keep&&r!=='landing')window.scrollTo(0,0);
+  render.last=r;
+  document.title=r==='splash'?'LenteraKu':'LenteraKu Web Prototype';
+  AFTER[r]&&AFTER[r]();
+}
+render();
+}
+</script>
+</body>
+</html>
