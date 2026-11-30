@@ -18,7 +18,7 @@
    LAYOUT landing: yellow hero band, title left / photo right, stacked on phone. App: sidebar on laptop, bottom nav on phone */
 :root{color-scheme:light;
 --bg:light-dark(#ffffff,#10151a);--surf:light-dark(#F5F7F9,#171f26);--card:light-dark(#ffffff,#1b242c);
---ink:light-dark(#111111,#F2F4F6);--mut:light-dark(#56606B,#A6B0BA);--line:light-dark(#E2E6EA,#2B353F);
+--ink:light-dark(#111111,#F2F4F6);--mut:light-dark(#3F4852,#B4BDC6);--line:light-dark(#E2E6EA,#2B353F);
 --y:#FAC748;--y-soft:light-dark(#FDEDBF,#3B3114);--y-ink:light-dark(#7A5800,#F6CF6A);
 --b:#078EE9;--b-field:#0670BF;--b-ink:light-dark(#0563A8,#6DBCF5);--b-soft:light-dark(#E3F3FD,#0F2B40);
 --ok:light-dark(#237A53,#5FCB97);--ok-soft:light-dark(#E3F4EC,#12301f);--warn:light-dark(#B83A16,#FF9573);--warn-soft:light-dark(#FDECE6,#3a1d14);
@@ -113,7 +113,7 @@ p{color:var(--mut)}
 .fc{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
 .fc .vis{height:210px;position:relative;overflow:hidden;display:grid;place-items:center}
 .fc .txt{padding:20px 22px 24px}
-.fc .txt p{margin-top:6px}
+.fc .txt p{margin-top:6px;color:var(--ink);opacity:.85}
 .fan{position:relative;width:240px;height:170px}
 .fan>*{position:absolute;bottom:0;width:104px;height:150px;border-radius:12px;box-shadow:0 8px 18px #0003;overflow:hidden}
 .faces{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -123,7 +123,7 @@ p{color:var(--mut)}
 .stop{text-align:center;position:relative}
 .stop .ic{width:104px;height:104px;border-radius:50%;margin:0 auto 16px;background:var(--card);border:3px solid var(--ink);display:grid;place-items:center}
 .stop .ic svg{width:56px}
-.stop p{font-size:15px;margin-top:4px}
+.stop p{font-size:15px;margin-top:4px;color:var(--ink)}
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .role{border-radius:18px;padding:18px;background:var(--surf);display:flex;gap:14px;align-items:center;font-weight:700}
@@ -325,6 +325,40 @@ p{color:var(--mut)}
 .li svg{width:22px;flex:none;color:var(--mut)}
 .li .chev{margin-left:auto}
 
+
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{border:1.5px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.plan.hl{border:2.5px solid #111;background:var(--y-soft);box-shadow:6px 6px 0 #111}
+.plan .tag{font-size:14px;font-weight:700;color:var(--b-ink)}
+.plan .price{font-size:clamp(32px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.plan .price small{font-size:16px;font-weight:600;color:var(--mut);letter-spacing:0;white-space:nowrap;display:inline-block}
+.plan .sub{font-size:15px;color:var(--ink);font-weight:600}
+.plan ul{list-style:none;padding:0;display:grid;gap:10px;margin:0}
+.plan li{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px}
+.plan li svg{width:20px;height:20px;flex:none;margin-top:2px}
+.plan .btn{margin-top:auto}
+.plan-note{margin-top:20px;font-size:15px;color:var(--ink)}
+.fgrid{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.7fr);gap:32px;align-items:start}
+.foot{background:var(--surf);padding-block:48px}
+.foot .fgrid{align-items:start}
+.foot .motto{font-weight:700;color:var(--ink);font-size:17px;margin:14px 0 8px}
+.foot .fh{font-weight:800;color:var(--ink);margin-bottom:6px}
+.foot .team{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-size:15px;color:var(--ink)}
+.foot .team span{color:var(--mut);font-variant-numeric:tabular-nums;margin-left:6px}
+.foot .flinks{display:grid;justify-items:start}
+.policy{max-width:760px;margin:0 auto;padding-block:40px 64px}
+.policy h1{margin-bottom:12px}
+.policy .h3{margin:28px 0 8px}
+.policy p,.policy li{color:var(--ink);font-size:17px;line-height:1.7}
+.policy ul{padding-left:22px;display:grid;gap:6px}
+.pwbox{position:relative}
+.pwbox .inp{padding-right:84px}
+.pwbox button{position:absolute;right:6px;top:4px;height:44px;padding:0 12px;font-weight:700;color:var(--b-ink);font-size:14px;border-radius:10px}
+.inp:-webkit-autofill,.inp:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 60px var(--card) inset;-webkit-text-fill-color:var(--ink);caret-color:var(--ink)}
+input[type=password].inp{letter-spacing:.14em;font-size:18px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink);line-height:1.5;cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#0670BF}
+@media(max-width:900px){.plans,.fgrid{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:1000px){
 .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
 .home,.tgrid,.prof{grid-template-columns:minmax(0,1fr)}
@@ -475,7 +509,7 @@ tips:['Sepakati aturan rumah bersama pasangan.','Minta maaf pada anak bila Anda 
 
 const S={child:'Alya',age:'5 tahun',kids:[['Alya','5 tahun'],['Bimo','3 tahun']],role:'Ibu',user:'Rina',book:0,page:0,emo:null,read:{},bm:{},filter:'Semua',q:'',ans:{},g:{i:0,s:0,pick:null,done:false},fstep:'choose',fmode:'email',next:'login',adding:false};
 const APP=['home','library','book','reader','survey','result','game','tracker','insight','guide','profile','password'];
-const ALL=['splash','landing','loading','login','forgot','otp','reset','onboard',...APP];
+const ALL=['splash','landing','privasi','loading','login','forgot','otp','reset','onboard',...APP];
 const $=s=>document.querySelector(s);
 const view=$('#view');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -504,10 +538,10 @@ function scene(type,emo){
 
 /* ---------- views ---------- */
 const V={};
-V.splash=()=>`<div class="splash"><div class="glow" aria-hidden="true"></div><div style="position:relative"><h1><img class="logo" src="assets/logo.png" alt="LenteraKu"></h1><p>Teman tumbuh kembang perasaan anak</p><div class="bar" aria-hidden="true"><i></i></div></div><button class="skip" data-go="landing">Lewati</button></div>`;
+V.splash=()=>`<div class="splash"><div class="glow" aria-hidden="true"></div><div style="position:relative"><h1><img class="logo" src="assets/logo.png" alt="LenteraKu"></h1><p>&ldquo;Menerangi Setiap Langkah Tumbuh Kembang Anak&rdquo;</p><div class="bar" aria-hidden="true"><i></i></div></div><button class="skip" data-go="landing">Lewati</button></div>`;
 V.landing=()=>{
   const b=BOOKS;
-  return `<header class="nav gut"><div class="wrap"><a class="brand" href="#landing"><img src="assets/logo.png" alt="LenteraKu"></a><nav aria-label="Navigasi halaman"><a href="#fitur" data-scroll="fitur">Fitur</a><a href="#cara" data-scroll="cara">Cara kerja</a><a href="#siapa" data-scroll="siapa">Untuk siapa</a></nav><button class="link" data-act="masuk" style="margin-left:auto">Masuk</button></div></header>
+  return `<header class="nav gut"><div class="wrap"><a class="brand" href="#landing"><img src="assets/logo.png" alt="LenteraKu"></a><nav aria-label="Navigasi halaman"><a href="#fitur" data-scroll="fitur">Fitur</a><a href="#cara" data-scroll="cara">Cara kerja</a><a href="#siapa" data-scroll="siapa">Untuk siapa</a><a href="#paket" data-scroll="paket">Paket</a></nav><button class="link" data-act="masuk" style="margin-left:auto">Masuk</button></div></header>
 <section class="hero gut"><div class="wrap"><div><h1>Temani anak mengenali perasaannya, lewat cerita dan permainan.</h1><p>LenteraKu membantu Ayah, Ibu, dan pengasuh membaca bersama anak, mengecek perasaannya setelah cerita, lalu memantau rutinitas setiap minggu.</p><div class="row"><button class="btn" data-act="mulai">Mulai sekarang</button><button class="link" data-scroll="fitur">Lihat fitur</button></div><p class="disc">Ini prototype. Semua data di dalamnya contoh, dan alat skrining bukan alat diagnosis.</p></div>
 <div class="shot"><img src="assets/hero.jpg" alt="Ayah, ibu, dan anak tertawa sambil membaca bersama"><div class="float f1">${face('tenang')}<div>Alya merasa <b style="color:#0563A8">tenang</b><br><span style="font-weight:500;color:#56606B">setelah cerita malam ini</span></div></div><div class="float f2"><span>Rutinitas minggu ini</span><div class="mini-bars">${WEEK.map(w=>`<i style="height:${Math.max(4,(w[1][0]+w[1][1])*1.2)}px"></i>`).join('')}</div></div></div></div></section>
 <section class="sec gut" id="fitur"><div class="wrap"><div class="sec-head"><h2>Semua yang dibutuhkan untuk menemani, dalam satu aplikasi</h2><p>Setiap fitur saling terhubung: cerita membuka obrolan, permainan melatih, survey dan tracker membantu Anda melihat pola.</p></div>
@@ -523,14 +557,29 @@ V.landing=()=>{
 ${[['book','Baca bersama','Pilih cerita sesuai topik yang ingin dibahas.'],['face','Cek perasaan','Anak memilih wajah setelah cerita selesai.'],['survey','Isi Post Survey','Orang tua menjawab lima pertanyaan singkat.'],['chart','Lihat tracker','Pantau pola mingguan dan insight-nya.']].map(s=>`<div class="stop"><div class="ic">${s[0]==='face'?face('senang'):ic(s[0]==='survey'?'check':s[0],'var(--ink)',2)}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}
 </div></div></section>
 <section class="sec gut" id="siapa"><div class="wrap who"><div><h2>Untuk siapa pun yang menemani anak di rumah</h2><p style="margin-top:12px;font-size:17px">Ayah, Ibu, wali, atau pengasuh utama bisa masuk dengan perannya masing-masing. Sesi tiap pendamping dicatat terpisah, jadi terlihat siapa yang menemani dan kapan.</p></div><div class="roles">${[['Ibu','#FAC748'],['Ayah','#078EE9'],['Wali','#2E9E6B'],['Pengasuh','#8B6FD6']].map(r=>`<div class="role"><span class="av" style="background:${r[1]};${r[0]!=='Ibu'?'color:#fff':''}">${r[0][0]}</span>${r[0]}</div>`).join('')}</div></div></section>
+<section class="sec gut" id="paket"><div class="wrap"><div class="sec-head"><h2>Mulai gratis, tingkatkan saat dibutuhkan</h2><p>Free untuk memulai, Premium untuk keluarga, dan lisensi untuk sekolah yang ingin membuka akses bagi semua keluarga muridnya.</p></div><div class="plans"><article class="plan "><span class="tag">Untuk memulai</span><h3 style="font-size:22px">Free</h3><div class="price">Rp0 <small>/ selamanya</small></div><ul><li>${ic('check','var(--ok)',2.5)}KPSP tetap gratis</li><li>${ic('check','var(--ok)',2.5)}Sebagian koleksi e-book &amp; games</li><li>${ic('check','var(--ok)',2.5)}Tracker tingkat 1: durasi &amp; penyelesaian sesi</li><li>${ic('check','var(--ok)',2.5)}KPSP dasar</li><li>${ic('check','var(--ok)',2.5)}Cuplikan insight SDQ &amp; keseimbangan (terkunci sebagian)</li></ul><button class="btn full" data-act="mulai">Mulai gratis</button></article><article class="plan hl"><span class="tag">Untuk keluarga</span><h3 style="font-size:22px">Premium</h3><div class="price">Rp35.000 <small>/ bulan</small></div><p class=sub>atau Rp299.000 / tahun (hemat 29%)</p><ul><li>${ic('check','var(--ok)',2.5)}Akses penuh e-book &amp; games</li><li>${ic('check','var(--ok)',2.5)}SDQ tiap 3 bulan + insight tren personal</li><li>${ic('check','var(--ok)',2.5)}Dashboard keseimbangan ayah &amp; ibu</li><li>${ic('check','var(--ok)',2.5)}Rekomendasi konten &amp; panduan pengasuhan</li><li>${ic('check','var(--ok)',2.5)}Hingga 3 profil anak</li></ul></article><article class="plan "><span class="tag">Untuk sekolah</span><h3 style="font-size:22px">Lisensi Sekolah</h3><div class="price">Rp100.000 <small>/ siswa / tahun</small></div><p class=sub>Contoh: TK 80 siswa = Rp8 jt per tahun</p><ul><li>${ic('check','var(--ok)',2.5)}Premium untuk semua keluarga murid (hemat 76%)</li><li>${ic('check','var(--ok)',2.5)}Dashboard agregat guru tanpa data individu anak</li><li>${ic('check','var(--ok)',2.5)}1 sesi parenting psikolog per semester</li><li>${ic('check','var(--ok)',2.5)}Tren keterlibatan orang tua per kelas</li></ul></article></div><p class="plan-note">KPSP = Kuesioner Pra Skrining Perkembangan. SDQ = Strengths and Difficulties Questionnaire. Harga mengikuti rencana bisnis Kelompok 4 dan akan diuji saat pilot. Pembayaran dan lisensi belum aktif di prototype ini.</p></div></section>
 <section class="cta gut"><div class="wrap"><div><h2>Nyalakan lentera kecil untuk anak malam ini</h2><p>Buat profil anak, pilih cerita pertama, dan mulai sesi membaca bersama.</p><button class="btn" data-act="mulai">Mulai sekarang</button></div><img class="big" src="assets/logo-mark-white.png" alt=""></div></section>
-<footer class="foot gut"><div class="wrap"><a class="brand" href="#landing"><img src="assets/logo.png" alt="LenteraKu"></a><p style="font-weight:600">Teman tumbuh kembang perasaan anak</p></div></footer>`;
+${FOOT()}`;
 };
+V.privasi=()=>`<header class="nav gut"><div class="wrap"><a class="brand" href="#landing"><img src="assets/logo.png" alt="LenteraKu"></a><button class="link" data-go="landing" style="margin-left:auto">Kembali ke beranda</button></div></header>
+<main class="gut"><article class="policy"><h1>Kebijakan privasi</h1><p>LenteraKu mengolah data anak hanya dengan persetujuan orang tua atau wali, mengikuti UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).</p><div class="note" style="margin-top:14px">Ringkasan ini dibuat untuk prototype dan belum ditinjau ahli hukum.</div>
+<h2 class="h3">Data yang dicatat di aplikasi</h2><ul><li>Akun pendamping: nama dan email.</li><li>Profil anak: nama panggilan dan usia.</li><li>Aktivitas: sesi membaca, durasi, pilihan perasaan setelah cerita, dan jawaban skrining.</li></ul>
+<h2 class="h3">Persetujuan orang tua atau wali</h2><p>Profil anak baru bisa dibuat setelah orang tua atau wali memberikan persetujuan (informed consent). Orang tua atau wali bisa menarik persetujuan ini kapan saja.</p>
+<h2 class="h3">Keamanan data</h2><p>Data anak disimpan dalam bentuk terenkripsi.</p>
+<h2 class="h3">Sekolah hanya melihat data agregat</h2><p>Pada Lisensi Sekolah, guru hanya melihat ringkasan per kelas. Data individu anak tidak ditampilkan ke sekolah.</p>
+<h2 class="h3">Hak orang tua</h2><ul><li>Melihat data anak yang tersimpan.</li><li>Memperbaiki data yang keliru.</li><li>Menghapus profil dan seluruh data anak.</li><li>Menarik persetujuan pengolahan data.</li></ul>
+<h2 class="h3">Skrining bukan diagnosis</h2><p>Hasil KPSP, SDQ, dan Post Survey adalah catatan pengamatan orang tua. Untuk penilaian klinis, konsultasikan dengan psikolog anak atau dokter anak.</p>
+<div class="row" style="margin-top:28px"><button class="btn" data-go="landing">Kembali ke beranda</button></div></article></main>
+${FOOT()}`;
+const FOOT=()=>`<footer class="foot gut"><div class="wrap fgrid"><div><a class="brand" href="#landing"><img src="assets/logo.png" alt="LenteraKu"></a><p class="motto">&ldquo;Menerangi Setiap Langkah Tumbuh Kembang Anak&rdquo;</p><p class="small" style="color:var(--ink)">Prototype. Semua data di dalamnya contoh, dan alat skrining bukan alat diagnosis.</p></div>
+<div><p class="fh">Kelompok 4</p><p class="small" style="color:var(--ink)">Mata kuliah Kewirausahaan Berbasis Teknologi</p><ul class="team">${[['Cindy Fatika E','5026231039'],['Amelia Rusbandyah','5026231041'],['Abir Fatria Bilqis','5048231080'],['Kevin Nathanael','5026231079'],['Hans Christian C','5026231130']].map(m=>`<li>${m[0]}<span>${m[1]}</span></li>`).join('')}</ul></div>
+<div class="flinks"><p class="fh">Tautan</p><button class="link" data-act="topaket">Paket &amp; harga</button><button class="link" data-go="privasi">Kebijakan privasi</button><button class="link" data-act="masuk">Masuk</button></div></div></footer>`;
+
 V.loading=()=>`<div class="loading" role="status" aria-live="polite"><div><img class="lant" id="lant" src="assets/logo-mark.png" alt=""><h2 id="lmsg">${esc(S.loadMsg||'Menyalakan lentera')}</h2><div class="track"><i id="lbar"></i></div><p class="small" id="lpct">0%</p></div></div>`;
 V.login=()=>`<div class="auth fade"><div class="side"><img src="assets/hero.jpg" alt="Keluarga membaca bersama"><div class="cap">Sepuluh menit cerita hari ini bisa membuka obrolan tentang perasaan anak.</div></div>
 <div class="main"><form id="loginF" class="col" novalidate><button type="button" class="back" data-go="landing" aria-label="Kembali ke beranda">${ic('back')}</button><h1 style="font-size:clamp(32px,4vw,44px)">Masuk</h1><p>Lanjutkan menemani tumbuh kembang anak.</p>
 <div class="field"><label for="em">Email</label><input class="inp" id="em" type="email" autocomplete="email" value="rina.contoh@gmail.com"><span class="err" id="emE" hidden>Masukkan email yang valid, contoh: nama@gmail.com</span></div>
-<div class="field"><label for="pw">Kata sandi</label><input class="inp" id="pw" type="password" autocomplete="current-password" value="lentera123"><span class="err" id="pwE" hidden>Kata sandi minimal 6 karakter.</span></div>
+<div class="field"><label for="pw">Kata sandi</label><div class="pwbox"><input class="inp" id="pw" type="password" autocomplete="current-password" value="lentera123"><button type="button" data-act="pwtoggle" aria-pressed="false" aria-controls="pw">Tampilkan</button></div><span class="err" id="pwE" hidden>Kata sandi minimal 6 karakter.</span></div>
 <button type="submit" class="btn full" id="lgBtn">Masuk</button>
 <div class="or">atau</div>
 <button type="button" class="gbtn" data-act="google">${GLOGO}Masuk dengan Google</button>
@@ -547,7 +596,7 @@ V.onboard=()=>`<div class="auth fade"><div class="side" style="background:var(--
 <h2 class="h3">Profil anak</h2><div class="col" style="gap:8px">${S.kids.map(c=>`<button class="opt ${S.child===c[0]?'on':''}" data-act="kid" data-v="${esc(c[0])}" aria-pressed="${S.child===c[0]}"><span class="av">${esc(c[0][0])}</span><span style="flex:1">${esc(c[0])}<br><span class="mut small">${esc(c[1])}</span></span>${S.child===c[0]?ic('check','var(--ink)',2.5).replace('<svg','<svg width="22"'):''}</button>`).join('')}
 ${S.adding?`<form id="kidF" class="card col" style="padding:14px" novalidate><div class="field"><label for="kn">Nama anak</label><input class="inp" id="kn" autocomplete="off"></div><div class="field"><label for="ka">Usia (tahun)</label><input class="inp" id="ka" type="number" min="1" max="12" inputmode="numeric"></div><span class="err" id="kE" hidden>Isi nama dan usia 1 sampai 12 tahun.</span><div class="row"><button class="btn" type="submit">Simpan</button><button class="btn ghost" type="button" data-act="addcancel">Batal</button></div></form>`:`<button class="opt" data-act="add"><span class="av">${ic('plus').replace('<svg','<svg width="20"')}</span>Tambah anak</button>`}</div>
 <h2 class="h3">Peran Anda</h2><div class="grid2">${['Ibu','Ayah','Wali','Pengasuh'].map(r=>`<button class="opt ${S.role===r?'on':''}" style="justify-content:center" data-act="role" data-v="${r}" aria-pressed="${S.role===r}">${r}</button>`).join('')}</div>
-<button class="btn full" data-act="obdone">Lanjut</button></div></div></div>`;
+<label class="consent"><input type="checkbox" id="cons" ${S.consent?'checked':''}><span>Saya orang tua atau wali anak ini dan menyetujui pengolahan data anak sesuai <button type="button" class="link" style="min-height:0;display:inline" data-go="privasi">Kebijakan privasi</button>.</span></label><button class="btn full" data-act="obdone" id="obBtn" ${S.consent?'':'disabled'}>Lanjut</button></div></div></div>`;
 
 function shell(cur,body){
   const items=[['home','Beranda','home'],['book','Perpustakaan','library'],['game','Main','game'],['chart','Tracker','tracker'],['user','Profil','profile']];
@@ -650,6 +699,7 @@ V.password=()=>shell('password',`${ph('Ubah kata sandi','profile')}<form class="
 /* ---------- after-render hooks ---------- */
 const AFTER={
 splash(){timers.push(setTimeout(()=>go('landing'),2600))},
+landing(){if(S.toPaket){S.toPaket=false;document.getElementById('paket').scrollIntoView()}},
 loading(){
   const msgs={login:['Menyalakan lentera','Menyiapkan halaman masuk'],home:['Menyiapkan beranda','Memuat cerita dan tracker'],result:['Menyimpan jawaban','Menyusun ringkasan']}[S.next]||['Memuat','Hampir siap'];
   let p=0;const bar=$('#lbar'),pct=$('#lpct'),m=$('#lmsg');m.textContent=S.loadMsg||msgs[0];
@@ -662,7 +712,7 @@ forgot(){const f=$('#fF');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#fv'
 otp(){const ins=[...document.querySelectorAll('[data-otp]')];ins[0].focus();ins.forEach((x,i)=>{x.oninput=()=>{x.value=x.value.replace(/\D/g,'').slice(-1);if(x.value&&ins[i+1])ins[i+1].focus()};x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&ins[i-1])ins[i-1].focus()}});
   $('#otpF').onsubmit=e=>{e.preventDefault();const c=ins.map(x=>x.value).join('');if(c!=='1234'){$('#otpE').hidden=false;ins.forEach(x=>x.classList.add('bad'));return}go('reset')}},
 reset(){$('#rsF').onsubmit=e=>{e.preventDefault();const a=$('#np').value,b=$('#np2').value,E=$('#rsE');let m='';if(a.length<8||!/\d/.test(a)||!/[a-z]/i.test(a))m='Minimal 8 karakter dengan huruf dan angka.';else if(a!==b)m='Kedua kata sandi belum sama.';E.textContent=m;E.hidden=!m;if(m)return;S.fstep='choose';toast('Kata sandi baru tersimpan. Silakan masuk.');go('login')}},
-onboard(){const f=$('#kidF');if(f){$('#kn').focus();f.onsubmit=e=>{e.preventDefault();const n=$('#kn').value.trim(),a=+$('#ka').value;if(!n||!(a>=1&&a<=12)){$('#kE').hidden=false;return}S.kids.push([n,a+' tahun']);S.child=n;S.age=a+' tahun';S.adding=false;render()}}},
+onboard(){const c=$('#cons');c.onchange=()=>{S.consent=c.checked;$('#obBtn').disabled=!c.checked};const f=$('#kidF');if(f){$('#kn').focus();f.onsubmit=e=>{e.preventDefault();const n=$('#kn').value.trim(),a=+$('#ka').value;if(!n||!(a>=1&&a<=12)){$('#kE').hidden=false;return}S.kids.push([n,a+' tahun']);S.child=n;S.age=a+' tahun';S.adding=false;render()}}},
 library(){const q=$('#q');q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}},
 password(){$('#pwF').onsubmit=e=>{e.preventDefault();const a=$('#n1').value,b=$('#n2').value,E=$('#pE');let m='';if($('#op').value.length<6)m='Kata sandi saat ini belum benar.';else if(a.length<8||!/\d/.test(a))m='Kata sandi baru minimal 8 karakter dan memuat angka.';else if(a!==b)m='Kedua kata sandi baru belum sama.';E.textContent=m;E.hidden=!m;if(m)return;const bt=$('#pBtn');bt.disabled=true;bt.innerHTML='<span class="spin"></span>Menyimpan';timers.push(setTimeout(()=>{toast('Kata sandi berhasil diubah.');go('profile')},700))}},
 tracker(){const s=$('#trend');const pts=WEEK.filter(w=>w[2]);
@@ -676,6 +726,8 @@ tracker(){const s=$('#trend');const pts=WEEK.filter(w=>w[2]);
 /* ---------- actions ---------- */
 const ACT={
 masuk:()=>load('login','Menyalakan lentera'),
+topaket(){if(location.hash==='#landing')document.getElementById('paket').scrollIntoView({behavior:'smooth'});else{S.toPaket=true;go('landing')}},
+pwtoggle(v,el){const i=$('#pw');const show=i.type==='password';i.type=show?'text':'password';el.textContent=show?'Sembunyikan':'Tampilkan';el.setAttribute('aria-pressed',show)},
 mulai:()=>load('login','Menyalakan lentera'),
 google(){const m=document.createElement('div');m.className='modal-bg';m.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="row" style="margin-bottom:14px"><span style="width:30px;display:block">${GLOGO}</span><h3 id="gt">Masuk dengan Google</h3></div><p class="small" style="margin-bottom:8px">Pilih akun untuk melanjutkan ke LenteraKu. Akun di bawah contoh.</p>${[['Rina Anggraini','rina.contoh@gmail.com','#FAC748'],['Dimas Pratama','dimas.contoh@gmail.com','#9ED3F7']].map(a=>`<button class="acct" data-act="gpick" data-v="${a[0].split(' ')[0]}"><span class="av" style="background:${a[2]}">${a[0][0]}</span><span><b>${a[0]}</b><br><span class="mut small">${a[1]}</span></span></button>`).join('')}<button class="acct" data-act="gclose" style="justify-content:center;font-weight:600">Gunakan akun lain</button></div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m);m.querySelector('.acct').focus()},
 gpick(v){document.querySelector('.modal-bg')?.remove();S.user=v;S.role=v==='Dimas'?'Ayah':'Ibu';go('onboard')},
